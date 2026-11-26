@@ -1,0 +1,51 @@
+#!/bin/bash
+#PBS -l nodes=gpu:ppn=8
+#PBS -N run_phold
+#PBS -o /data1/Kai/phage-fuso/out/logs/run_phold.log
+
+NCORES=8
+CUDA_DEV="2"
+PROJECT="/data1/Kai/phage-fuso"
+ENV_NAME="phage-annot2"
+ONLY="${ONLY:-}"   # 空白=全部；例如 ONLY=OR492275.1 只跑單株
+
+# CPU threads
+export OMP_NUM_THREADS=${NCORES}
+export MKL_NUM_THREADS=${NCORES}
+export OPENBLAS_NUM_THREADS=${NCORES}
+export NUMEXPR_NUM_THREADS=${NCORES}
+
+# GPU（PCI_BUS_ID 讓編號和 nvidia-smi 一致）
+export CUDA_DEVICE_ORDER=PCI_BUS_ID
+export CUDA_VISIBLE_DEVICES="${CUDA_DEV}"
+
+# Conda env
+eval "$(/opt/anaconda3/bin/conda shell.bash hook)"
+cd "${PROJECT}"
+conda activate "${ENV_NAME}"
+
+echo "start: $(date)"; hostname
+nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv
+python -c "import torch; print('cuda:', torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+
+mkdir -p out/phold
+n_fail=0
+for d in out/pharokka/*/; do
+  id=$(basename "$d")
+  if [ -n "${ONLY}" ] && [ "${id}" != "${ONLY}" ]; then continue; fi
+  gbk="${d}${id}.gbk"
+  [ -s "${gbk}" ] || { echo "no gbk: ${id}"; continue; }
+  if [ -e "out/phold/${id}.done" ]; then echo "skip ${id}"; continue; fi
+  echo "run ${id}: $(date)"
+  if phold run -i "${gbk}" -o "out/phold/${id}" -d db/phold_db \
+       -t ${NCORES} -f > "out/phold/${id}.log" 2>&1; then
+    touch "out/phold/${id}.done"
+  else
+    echo "FAILED ${id}"; n_fail=$((n_fail+1))
+  fi
+done
+
+echo "finished: $(date), failed=${n_fail}"
+conda deactivate
+[ "${n_fail}" -gt 0 ] && exit 1
+exit 0
