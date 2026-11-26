@@ -1,0 +1,9 @@
+db/
+out/
+input/*.fa
+*.gz
+*.tar
+*.zip
+*.paf
+*token*
+.env
