@@ -1,0 +1,24 @@
+acc,n_cds,matched_with_pharokka,unk_pharokka,unk_phold,gained,lost,pct_unk_pharokka,pct_unk_phold,method_foldseek,method_none,method_pharokka,conf_high,conf_none,conf_low,conf_pharokka,conf_medium,cat_unknown function,cat_tail,cat_head and packaging,"cat_DNA, RNA and nucleotide metabolism",cat_connector,cat_transcription regulation,cat_integration and excision,cat_other,cat_lysis,n_integrase_excisionase,n_repressor,n_holin,n_lysin_like,terminase_large,n_tail_rbp,"cat_moron, auxiliary metabolic gene and host takeover",length,completeness,release,name,imgvr_class,imgvr_pid,imgvr_cov_any
+KR131710.1,73,73,47,34,13,0,64.4,46.6,58,13,2,52,13,4,2,2,34,13,10,4,4,3,2,2,1,2,1,0,1,True,1,0,39921,COMPLETE,2015-04-20,Fusobacterium phage Funu1,related,94.2,1.0
+KR131711.1,77,77,47,34,13,0,61.0,44.2,47,28,2,40,28,3,2,4,34,12,9,7,3,4,2,4,1,2,2,0,1,True,2,1,38801,PARTIAL,2015-04-20,Fusobacterium phage Funu2,partial,100.0,0.988
+KR131712.1,3,3,2,2,0,0,66.7,66.7,2,1,0,1,1,1,0,0,2,0,0,0,0,0,0,0,1,0,0,1,0,False,0,0,1043,PARTIAL,2015-04-20,Fusobacterium phage Funu2,partial,99.7,1.0
+MK554696.1,224,224,180,158,22,0,80.4,70.5,74,142,8,52,142,12,8,10,158,7,4,26,2,8,2,8,2,0,7,0,2,True,3,7,130914,COMPLETE,2019-03-10,Fusobacterium phage Fnu1,seen,100.0,1.0
+MZ503612.1,72,72,42,32,10,0,58.3,44.4,46,22,4,35,22,5,4,6,32,7,7,8,4,5,2,3,1,2,4,0,1,True,2,3,41888,COMPLETE,2021-08-03,Fusobacterium phage FNU_1P,related,94.4,0.922
+ON464759.1,202,202,166,152,14,0,82.2,75.2,50,144,8,25,144,15,8,10,152,7,11,20,0,1,0,7,2,0,1,0,2,True,1,2,180066,COMPLETE,2022-06-22,Fusobacterium phage JD-Fnp1,related,89.1,0.672
+ON464760.1,74,74,40,28,12,0,54.1,37.8,54,17,3,43,17,4,3,7,28,15,7,7,3,6,2,2,2,2,3,0,2,True,1,2,41329,COMPLETE,2022-06-22,Fusobacterium phage JD-Fnp2,related,93.2,0.925
+ON464761.1,71,71,40,28,12,0,56.3,39.4,52,17,2,41,17,4,2,7,28,15,7,7,3,5,1,2,1,1,2,0,1,True,1,2,38962,COMPLETE,2022-06-22,Fusobacterium phage JD-Fnp3,related,93.2,0.928
+ON464762.1,74,74,40,28,12,0,54.1,37.8,54,17,3,43,17,4,3,7,28,15,7,7,3,6,2,2,2,2,3,0,2,True,1,2,41353,COMPLETE,2022-06-22,Fusobacterium phage JD-Fnp5,related,93.2,0.924
+ON464763.1,205,205,170,155,15,0,82.9,75.6,45,149,11,24,149,10,11,11,155,8,11,20,0,0,0,7,2,0,0,0,2,True,1,2,178458,COMPLETE,2022-06-22,Fusobacterium phage JD-Fnp6,related,93.1,0.908
+ON464764.1,205,205,170,157,13,0,82.9,76.6,47,149,9,27,149,9,9,11,157,8,9,19,0,0,0,7,2,0,0,0,2,True,1,3,180231,COMPLETE,2022-06-22,Fusobacterium phage JD-Fnp4,related,84.2,0.866
+OP004060.1,211,211,164,135,29,0,77.7,64.0,80,125,6,51,125,14,6,15,135,6,6,29,1,10,5,11,2,0,9,0,2,True,2,6,131515,COMPLETE,2026-07-14,Fusobacterium phage TCUFN6,related,83.0,0.759
+OQ808963.1,156,156,117,96,21,0,75.0,61.5,64,88,4,46,88,10,4,8,96,7,4,23,2,8,2,8,2,0,7,0,2,True,3,4,104039,COMPLETE,2023-04-26,Fusobacterium phage vB_FnuS_FNU2,related,88.8,0.858
+OQ808964.1,72,72,53,42,11,0,73.6,58.3,35,34,3,27,34,6,3,2,42,4,4,9,1,2,1,3,2,1,2,0,2,True,1,4,44440,COMPLETE,2023-05-01,Fusobacterium phage vB_FnuS_FNU4,related,89.7,0.889
+OQ808965.1,144,144,108,88,20,0,75.0,61.1,61,80,3,44,80,9,3,8,88,7,4,22,2,6,1,8,2,0,5,0,2,True,3,4,97905,COMPLETE,2023-04-26,Fusobacterium phage vB_FnuS_FNU3,related,83.7,0.756
+OR492271.1,165,165,130,108,22,0,78.8,65.5,74,81,10,50,81,14,10,10,108,7,4,17,2,7,3,7,1,3,5,0,1,True,3,9,85015,COMPLETE,2024-09-01,Fusobacterium phage phiFN37,related,92.5,0.661
+OR492272.1,70,70,42,31,11,0,60.0,44.3,44,25,1,39,25,1,1,4,31,12,8,4,4,3,5,1,2,3,2,1,1,True,3,0,37037,COMPLETE,2024-09-01,Fusobacterium phage phiRTG5,related,88.3,0.958
+OR492273.1,61,61,46,38,8,0,75.4,62.3,25,30,6,22,30,1,6,2,38,4,3,7,1,2,2,1,2,2,1,0,2,True,1,1,36404,COMPLETE,2024-09-01,Fusobacterium phage phiBB,related,73.8,0.332
+OR492274.1,64,64,35,28,7,0,54.7,43.8,41,20,3,32,20,3,3,6,28,5,6,9,4,9,2,0,1,2,5,0,1,True,1,0,43165,COMPLETE,2024-09-01,Fusobacterium phage phiPaco,seen,97.5,0.991
+OR492275.1,69,69,37,29,8,0,53.6,42.0,44,23,2,37,23,3,2,4,29,11,5,7,4,5,2,2,3,2,3,1,2,True,1,1,34681,COMPLETE,2024-09-01,Fusobacterium phage phiHugo,related,92.9,0.888
+OR492276.1,193,193,156,136,20,0,80.8,70.5,70,117,6,51,117,10,6,9,136,6,5,23,1,6,1,11,2,0,5,0,2,True,3,2,111401,COMPLETE,2024-09-01,Fusobacterium phage phiKSUM,unseen,96.2,0.047
+PQ464787.1,194,194,144,114,30,0,74.2,58.8,80,104,10,53,104,15,10,12,114,7,6,27,1,15,4,10,2,0,14,0,2,True,2,8,127354,COMPLETE,2026-04-11,Fusobacterium phage TCUFN3,related,86.0,0.713
+PV175345.1,195,195,161,149,12,0,82.6,76.4,43,143,9,26,143,8,9,9,149,7,10,19,0,0,0,6,2,0,0,0,2,True,0,2,174521,COMPLETE,2025-03-09,Fusobacterium phage JD-Fnp7,related,93.1,0.929
