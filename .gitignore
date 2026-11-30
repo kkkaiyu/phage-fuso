@@ -7,3 +7,6 @@ input/*.fa
 *.paf
 *token*
 .env
+logs/
+run_phold.[eo]*
+input/split/
