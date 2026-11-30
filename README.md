@@ -60,7 +60,7 @@ Full table: [`results/candidates.csv`](results/candidates.csv). KR131711.1 and K
 
 ## Example annotated genome
 
-![Fnu1 annotation](results/figures/MK554696.1_phold_map.svg)
+![Fnu1 annotation](results/figures/MK554696.1_phold_map.png)
 
 *Fusobacterium* phage Fnu1 (MK554696.1, 130,914 bp), annotated with Pharokka and Phold. Taxonomy from taxMyPhage: Caudoviricetes; genus *Latrobevirus*; species *Latrobevirus FNU1*. Predicted lifestyle: virulent.
 
