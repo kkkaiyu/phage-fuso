@@ -64,6 +64,22 @@ Full table: [`results/candidates.csv`](results/candidates.csv). KR131711.1 and K
 
 *Fusobacterium* phage Fnu1 (MK554696.1, 130,914 bp), annotated with Pharokka and Phold. Taxonomy from taxMyPhage: Caudoviricetes; genus *Latrobevirus*; species *Latrobevirus FNU1*. Predicted lifestyle: virulent.
 
+## RBP candidates (exploratory)
+
+Receptor-binding protein (RBP) candidates were extracted from the Phold annotation (`scripts/extract_rbp_candidates.py`).
+The current files in `results/rbp_candidates.*` list 37 tier A proteins annotated as tail fibre / tail spike / similar, plus
+lower-confidence tiers (see [docs/rbp_notes.md](docs/rbp_notes.md); the tier C length floor of 150 aa is a heuristic).
+
+Tier A proteins group into 20 sequence clusters (mmseqs2, 50% identity, 80% coverage; exploratory thresholds): 10 clusters
+with 2-5 members and 10 singletons. Several genomes carry three diverged tail-fibre proteins, and near-identical
+~180 kb genomes do not necessarily share an RBP cluster, so whole-genome similarity does not predict RBP type.
+Sequence similarity does not show shared host range.
+
+![Tier A RBP clusters per genome](results/figures/rbp_cluster_heatmap.png)
+
+A structure trial with ESMFold monomers and RBPseg did not give usable models for the longer fibres (details and numbers in
+[docs/rbp_notes.md](docs/rbp_notes.md)).
+
 ## Result tables
 
 | File | Content |

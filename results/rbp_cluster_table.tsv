@@ -1,0 +1,21 @@
+cluster	member	size	n_genomes
+R01	KR131710.1|NWLHVFVM_CDS_0070|tierA|tail_fiber_protein; KR131711.1|BQPVYWMX_CDS_0006|tierA|tail_fiber_protein; ON464760.1|MLGDGKPB_CDS_0073|tierA|tail_fiber_protein; ON464761.1|JKFFIKDB_CDS_0061|tierA|tail_fiber_protein; ON464762.1|UHSYYPEJ_CDS_0001|tierA|tail_fiber_protein	5	5
+R02	ON464759.1|OKAVGKKC_CDS_0023|tierA|tail_fiber_protein; ON464763.1|MKFXMSRY_CDS_0140|tierA|tail_fiber_protein; ON464764.1|DOEVTLLF_CDS_0096|tierA|tail_fiber_protein	3	3
+R03	MK554696.1|WTFZUNRW_CDS_0034|tierA|tail_fiber_protein; OQ808963.1|SKAATZSE_CDS_0145|tierA|tail_fiber_protein; OQ808965.1|XSURAOYJ_CDS_0012|tierA|tail_fiber_protein	3	3
+R04	MK554696.1|WTFZUNRW_CDS_0040|tierA|tail_fiber_protein; OQ808963.1|SKAATZSE_CDS_0151|tierA|tail_fiber_protein; OQ808965.1|XSURAOYJ_CDS_0006|tierA|tail_fiber_protein	3	3
+R05	MZ503612.1|QBBFVDOX_CDS_0020|tierA|tail_fiber_protein; OR492271.1|TAYSIIMS_CDS_0091|tierA|tail_fiber_protein; OR492274.1|UPYHLDVO_CDS_0034|tierA|tail_fiber_protein	3	3
+R06	KR131711.1|BQPVYWMX_CDS_0018|tierA|tail_fiber_protein; OR492272.1|BXWUYPTS_CDS_0052|tierA|tail_fiber_protein	2	2
+R07	MZ503612.1|QBBFVDOX_CDS_0022|tierA|tail_fiber_protein; OQ808964.1|NDKETKHL_CDS_0008|tierA|tail_fiber_protein	2	2
+R08	OQ808963.1|SKAATZSE_CDS_0111|tierA|tail_fiber_protein; OQ808965.1|XSURAOYJ_CDS_0034|tierA|tail_fiber_protein	2	2
+R09	OR492271.1|TAYSIIMS_CDS_0089|tierA|tail_fiber_protein; OR492273.1|HNXFUHXM_CDS_0026|tierA|tail_fiber_protein	2	2
+R10	OP004060.1|KZETJTKP_CDS_0091|tierA|tail_fiber_protein; PQ464787.1|LLYOWIEX_CDS_0049|tierA|tail_fiber_protein	2	2
+R11	OP004060.1|KZETJTKP_CDS_0048|tierA|tail_fiber_protein	1	1
+R12	MK554696.1|WTFZUNRW_CDS_0001|tierA|tail_fiber_protein	1	1
+R13	OR492272.1|BXWUYPTS_CDS_0059|tierA|tail_fiber_protein	1	1
+R14	OR492271.1|TAYSIIMS_CDS_0090|tierA|tail_fiber_protein	1	1
+R15	OR492272.1|BXWUYPTS_CDS_0061|tierA|tail_fiber_protein	1	1
+R16	OR492275.1|UWHIPXDK_CDS_0026|tierA|tail_fiber_protein	1	1
+R17	OR492276.1|HPXEUAGG_CDS_0061|tierA|tail_fiber_protein	1	1
+R18	OR492276.1|HPXEUAGG_CDS_0064|tierA|tail_fiber_protein	1	1
+R19	OR492276.1|HPXEUAGG_CDS_0067|tierA|tail_fiber_protein	1	1
+R20	PQ464787.1|LLYOWIEX_CDS_0007|tierA|tail_fiber_protein	1	1
