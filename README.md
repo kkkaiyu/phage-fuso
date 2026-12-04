@@ -43,9 +43,9 @@ This repository holds the groundwork: curating known *Fusobacterium* phage genom
 | 21 | OQ808965.1 | vB_FnuS_FNU3 | 97.9 | Latrobevirus (new species) | virulent (0.99) | related | 2023-04-26 | 61% |
 | 22 | KR131711.1 | Funu2 scaffold 1 | 38.8 | not run (partial) | not called (partial) | partial | 2015-04-20 | 44% |
 | 23 | KR131712.1 | Funu2 scaffold 2 | 1.0 | not run (partial) | not called (partial) | partial | 2015-04-20 | 67% |
-| 24 | HQ014662.1 | Fnpphi02 | 0.4 | not run (partial) | not called (partial) | partial | n/a | n/a |
+| 24 | HQ014662.1 | Fnpphi02 | 0.4 | not run (partial) | not called (partial) | partial | 2010-11-03 | n/a |
 
-† Released after Evo 2 (19 Feb 2025), but still `related` to older genomes in IMG/VR, so later release does not mean a new sequence family. Names are taken from `input/plot_titles.tsv` (built-in list as fallback) and are blank where none is recorded.
+† Released after Evo 2 (19 Feb 2025), but still `related` to older genomes in IMG/VR, so later release does not mean a new sequence family. Names come from `config/phage_names.tsv` and `data/phages/names.tsv` and are blank where none is recorded.
 <!-- TABLE:END -->
 
 Full table: [`results/candidates.csv`](results/candidates.csv). KR131711.1 and KR131712.1 are two scaffolds (supercont1.1 and supercont1.2) of the same Funu2 assembly according to the NCBI record, so the 24 records represent 23 distinct phages.

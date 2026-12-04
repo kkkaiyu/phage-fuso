@@ -206,6 +206,29 @@ def _known(sub):
         I.classify(a.paf, a.query_lengths, a.meta, a.out)
     i.set_defaults(run=run_i)
 
+    tb = k.add_parser("table", help="merge taxMyPhage, BACPHLIP, IMG/VR, Phold into one table (+ README block)")
+    tb.add_argument("--phages-dir", default=paths.PHAGES_DIR)
+    tb.add_argument("--meta", default=paths.PHAGES_DIR + "/meta_all.tsv")
+    tb.add_argument("--bacphlip", default=paths.KNOWN_RESULTS + "/bacphlip.tsv")
+    tb.add_argument("--taxmyphage", default=paths.KNOWN_RESULTS + "/taxmyphage_summary.tsv")
+    tb.add_argument("--imgvr", default=paths.KNOWN_RESULTS + "/imgvr_classification.csv")
+    tb.add_argument("--phold-dir", default=paths.ANNOT_KNOWN + "/phold")
+    tb.add_argument("--names", nargs="*", default=["config/phage_names.tsv", paths.PHAGES_DIR + "/names.tsv"])
+    tb.add_argument("--out", default=paths.KNOWN_RESULTS + "/known_phages.tsv")
+    tb.add_argument("--readme", help="README.md whose TABLE markers get the candidate table (omit to only write --out)")
+
+    def run_tb(a):
+        from fusofoundry.known import table as T
+        d = T.build(a.phages_dir, a.meta, a.bacphlip, a.taxmyphage, a.imgvr, a.phold_dir, a.names)
+        os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
+        d.to_csv(a.out, sep="\t", index=False)
+        block = T.readme_block(d)
+        if a.readme:
+            T.write_readme(block, a.readme)
+        print(block)
+        print("wrote", a.out)
+    tb.set_defaults(run=run_tb)
+
 
 def _plot(sub):
     pl = sub.add_parser("plot", help="figures").add_subparsers(dest="step", required=True)
