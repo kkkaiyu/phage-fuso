@@ -6,8 +6,8 @@ scope:
   description: F. nucleatum, animalis, vincentii, polymorphum
 
 genomes:
-  table: input/fuso_genomes/genome_table.tsv
-  fna_dir: input/fuso_genomes/fna
+  table: data/genomes/genome_table.tsv
+  fna_dir: data/genomes/fna
   include_species:
     - Fusobacterium nucleatum
     - Fusobacterium animalis

@@ -194,8 +194,8 @@ def _known(sub):
     b.set_defaults(run=run_b)
 
     i = k.add_parser("imgvr-classify", help="classify known phages by IMG/VR coverage (from a PAF of IMG/VR contigs on the phages)")
-    i.add_argument("--paf", default=paths.KNOWN_WORK + "/imgvr/imgvr_hits.paf")
-    i.add_argument("--query-lengths", default=paths.KNOWN_WORK + "/imgvr/query_lengths.tsv",
+    i.add_argument("--paf", default=paths.PHAGES_DIR + "/imgvr/imgvr_hits.paf")
+    i.add_argument("--query-lengths", default=paths.PHAGES_DIR + "/imgvr/query_lengths.tsv",
                    help="two columns, no header: accession, length")
     i.add_argument("--meta", default=paths.PHAGES_DIR + "/meta_all.tsv")
     i.add_argument("--out", default=paths.KNOWN_RESULTS + "/imgvr_classification.csv")

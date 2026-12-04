@@ -47,8 +47,8 @@ LEVEL_RANK = {"Complete Genome": 0, "Chromosome": 1, "Scaffold": 2, "Contig": 3}
 DEFAULTS = {
     "scope": {"name": None, "description": ""},
     "genomes": {
-        "table": "input/fuso_genomes/genome_table.tsv",
-        "fna_dir": "input/fuso_genomes/fna",
+        "table": "data/genomes/genome_table.tsv",
+        "fna_dir": "data/genomes/fna",
         "include_all": False,
         "include_species": [],          # exact, case-insensitive match on the `species` column
         "include_organism_regex": None,  # OR-ed with include_species; matched on `organism`
