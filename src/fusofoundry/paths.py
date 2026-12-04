@@ -26,3 +26,9 @@ ANNOT_KNOWN = "work/known/annotation"
 # scratch space (never the shared /tmp); override with the FUSO_TMP environment variable
 import os as _os
 TMP_ROOT = _os.environ.get("FUSO_TMP", "/data1/Kai/tmp")
+
+# known phages
+PHAGES_DIR = "data/phages"
+KNOWN_WORK = "work/known"
+KNOWN_RESULTS = "results/known"
+TAXMYPHAGE_DB = "db/taxmyphage_db"

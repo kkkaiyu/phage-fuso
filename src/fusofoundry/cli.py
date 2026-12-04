@@ -157,6 +157,43 @@ def _acquire(sub):
     g.set_defaults(run=run)
 
 
+def _known(sub):
+    k = sub.add_parser("known", help="stage B: known phages (taxMyPhage, BACPHLIP)").add_subparsers(
+        dest="step", required=True)
+
+    def common(p):
+        p.add_argument("--phages-dir", default=paths.PHAGES_DIR)
+        p.add_argument("--meta", default=paths.PHAGES_DIR + "/meta_all.tsv",
+                       help="NCBI Virus table (Accession, Completeness, ...)")
+        p.add_argument("--summarize-only", action="store_true", help="skip running, only rebuild the summary")
+        p.add_argument("--results", default=paths.KNOWN_RESULTS)
+
+    t = k.add_parser("taxmyphage", help="taxMyPhage on the complete phages")
+    common(t)
+    t.add_argument("--db", default=paths.TAXMYPHAGE_DB)
+    t.add_argument("--out", default=paths.KNOWN_WORK + "/taxmyphage")
+    t.add_argument("--threads", type=int, default=8)
+
+    def run_t(a):
+        from fusofoundry.known import taxmyphage as T
+        if not a.summarize_only:
+            T.run(a.phages_dir, a.meta, a.db, a.out, a.threads)
+        T.summarize(a.out, a.results)
+    t.set_defaults(run=run_t)
+
+    b = k.add_parser("bacphlip", help="BACPHLIP lifestyle prediction")
+    common(b)
+    b.add_argument("--out", default=paths.KNOWN_WORK + "/bacphlip")
+    b.add_argument("--env", default="bacphlip", help="conda env that holds bacphlip")
+
+    def run_b(a):
+        from fusofoundry.known import bacphlip as B
+        if not a.summarize_only:
+            B.run(a.phages_dir, a.out, a.env)
+        B.summarize(a.out, a.results, a.phages_dir if os.path.exists(os.path.join(a.phages_dir, 'accessions.txt')) else None)
+    b.set_defaults(run=run_b)
+
+
 def main(argv=None):
     import sys
     argv = sys.argv[1:] if argv is None else list(argv)
@@ -171,6 +208,7 @@ def main(argv=None):
     _cluster(sub)
     _scope(sub)
     _acquire(sub)
+    _known(sub)
     args = ap.parse_args(argv)
     args.run(args)
 
