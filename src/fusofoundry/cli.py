@@ -230,10 +230,17 @@ def _known(sub):
     tb.set_defaults(run=run_tb)
 
 
+def _rbp(sub):
+    r = sub.add_parser("rbp", help="stage: receptor-binding protein candidates").add_subparsers(dest="step", required=True)
+    r.add_parser("extract", help="tiered RBP candidates from Phold output (TSV + FASTA)")
+    r.add_parser("cluster", help="mmseqs2 clusters of the Tier A RBP proteins")
+
+
 def _plot(sub):
     pl = sub.add_parser("plot", help="figures").add_subparsers(dest="step", required=True)
     pl.add_parser("overview", help="stacked bars of the prophage groups by host taxon")
     pl.add_parser("maps", help="gene maps of representatives of one group")
+    pl.add_parser("rbp-clusters", help="genome x RBP-cluster heatmap and gene arrays")
     pl.add_parser("genomad-qc", help="geNomad QC overview and per-genome distribution figures")
     pl.add_parser("provirus-map", help="linear provirus map per genome (single-contig genomes)")
 
@@ -242,6 +249,9 @@ def main(argv=None):
     import sys
     argv = sys.argv[1:] if argv is None else list(argv)
     passthrough = {("scope", "select"): "fusofoundry.scope.select",   # own option sets, not parsed here
+                   ("rbp", "extract"): "fusofoundry.rbp.extract",
+                   ("rbp", "cluster"): "fusofoundry.rbp.cluster",
+                   ("plot", "rbp-clusters"): "fusofoundry.plots.rbp_clusters",
                    ("plot", "overview"): "fusofoundry.plots.overview",
                    ("plot", "maps"): "fusofoundry.plots.maps",
                    ("plot", "genomad-qc"): "fusofoundry.plots.genomad_qc",
@@ -258,6 +268,7 @@ def main(argv=None):
     _scope(sub)
     _acquire(sub)
     _known(sub)
+    _rbp(sub)
     _plot(sub)
     args = ap.parse_args(argv)
     args.run(args)
