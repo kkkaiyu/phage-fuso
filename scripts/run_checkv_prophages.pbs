@@ -1,0 +1,39 @@
+#!/bin/bash
+#PBS -l nodes=gpu:ppn=8
+#PBS -N checkv_prophages
+#PBS -j oe
+#PBS -o /data1/Kai/phage-fuso/out/logs/checkv_prophages.log
+# CheckV (end_to_end) on the prophages cut out by extract_prophages.py.
+#
+#   qsub scripts/run_checkv_prophages.pbs
+#   qsub -v IN=results/two_strains/prophages/Fnu7_1_prophages.fna,OUT=out/checkv/Fnu7_1 scripts/run_checkv_prophages.pbs
+#
+# One-time setup (login shell, not in this job):
+#   conda create -n checkv -c conda-forge -c bioconda checkv
+#   conda activate checkv && checkv download_database db/      # creates db/checkv-db-v1.5
+
+NCORES=8
+PROJECT="/data1/Kai/phage-fuso"
+ENV_NAME="${ENV_NAME:-phage-annot2}"
+IN="${IN:-results/two_strains/prophages/Fnu7_1_prophages.fna}"
+OUT="${OUT:-out/checkv/Fnu7_1}"
+export TMPDIR=/data1/Kai/tmp
+export CUDA_VISIBLE_DEVICES=""
+
+eval "$(/opt/anaconda3/bin/conda shell.bash hook)"
+cd "${PROJECT}"
+conda activate "${ENV_NAME}" || { echo "ERROR: conda env ${ENV_NAME} not found"; exit 1; }
+
+DB="${CHECKV_DB:-$(ls -d db/checkv-db-v* 2>/dev/null | sort | tail -1)}"
+echo "start: $(date)"; hostname
+[ -s "${IN}" ] || { echo "ERROR: input ${IN} missing"; exit 1; }
+[ -n "${DB}" ] && [ -d "${DB}" ] || { echo "ERROR: CheckV database not found (db/checkv-db-v*)"; exit 1; }
+echo "checkv: $(checkv -h 2>&1 | head -1)"; echo "db: ${DB}"; echo "input: ${IN}"
+
+mkdir -p "${OUT}" out/logs
+checkv end_to_end "${IN}" "${OUT}" -d "${DB}" -t ${NCORES} --remove_tmp
+rc=$?
+echo "finished: $(date), exit=${rc}"
+ls "${OUT}"
+conda deactivate
+exit ${rc}

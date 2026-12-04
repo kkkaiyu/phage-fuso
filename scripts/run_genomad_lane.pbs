@@ -1,0 +1,81 @@
+#!/bin/bash
+#PBS -l nodes=gpu:ppn=10
+#PBS -N genomad_lane
+#PBS -j oe
+#PBS -o /data1/Kai/phage-fuso/logs/
+
+# One "lane" = one PBS job that processes every NLANES-th batch FASTA, in order.
+# Submit with scripts/submit_genomad.sh, or by hand:
+#   qsub -v LANE=0,NLANES=4 scripts/run_genomad_lane.pbs
+# Optional -v overrides: BATCH_DIR, OUT_DIR, SPLITS
+# Resumable: a batch whose virus summary already exists is skipped.
+# NCORES must match ppn above (PBS directives cannot use variables).
+
+NCORES=10
+SPLITS="${SPLITS:-2}"
+LANE="${LANE:-0}"
+NLANES="${NLANES:-1}"
+
+REPO="/data1/Kai/phage-fuso"
+BATCH_DIR="${BATCH_DIR:-$REPO/out/genomad_batches}"
+OUT_DIR="${OUT_DIR:-$REPO/out/genomad}"
+DB="$REPO/db/genomad_db"
+LOG_DIR="$REPO/logs"
+TIMING="$LOG_DIR/genomad_timing.tsv"
+
+# CPU threads
+export OMP_NUM_THREADS=${NCORES}
+export MKL_NUM_THREADS=${NCORES}
+export OPENBLAS_NUM_THREADS=${NCORES}
+export NUMEXPR_NUM_THREADS=${NCORES}
+
+# geNomad runs on CPU; hide the GPUs so we never grab shared GPU memory
+export CUDA_VISIBLE_DEVICES=""
+
+# temp files: never /tmp (shared)
+export TMPDIR=/data1/Kai/tmp
+mkdir -p "$TMPDIR" "$OUT_DIR" "$LOG_DIR"
+
+# Conda env
+eval "$(/opt/anaconda3/bin/conda shell.bash hook)"
+conda activate genomad
+
+echo "lane=$LANE/$NLANES cores=$NCORES splits=$SPLITS batch_dir=$BATCH_DIR out=$OUT_DIR"
+genomad --version
+
+ls "$BATCH_DIR"/batch_*.fna >/dev/null 2>&1 || {
+    echo "ERROR: no batch_*.fna in $BATCH_DIR" >&2
+    exit 1
+}
+
+[ -f "$TIMING" ] || printf "batch\tlane\tstart\tseconds\tstatus\n" > "$TIMING"
+
+i=0
+for fa in $(ls "$BATCH_DIR"/batch_*.fna | sort); do
+    this=$(( i % NLANES ))
+    i=$(( i + 1 ))
+    [ "$this" -eq "$LANE" ] || continue
+
+    b=$(basename "$fa" .fna)
+    out="$OUT_DIR/$b"
+    if ls "$out"/*_summary/*_virus_summary.tsv >/dev/null 2>&1; then
+        echo "[$(date +%F_%T)] $b: already done, skipping"
+        continue
+    fi
+
+    echo "[$(date +%F_%T)] $b: start"
+    t0=$(date +%s)
+    rm -rf "$out"    # drop a half-finished earlier attempt
+    # /usr/bin/time -v records peak memory ("Maximum resident set size") per batch
+    /usr/bin/time -v -o "$LOG_DIR/genomad_${b}.time" \
+        genomad end-to-end --cleanup --splits "$SPLITS" -t "$NCORES" \
+        "$fa" "$out" "$DB" > "$LOG_DIR/genomad_${b}.log" 2>&1
+    rc=$?
+    t1=$(date +%s)
+    status=ok; [ "$rc" -eq 0 ] || status="FAILED(rc=$rc)"
+    printf "%s\t%s\t%s\t%s\t%s\n" "$b" "$LANE" "$t0" "$((t1 - t0))" "$status" >> "$TIMING"
+    echo "[$(date +%F_%T)] $b: $status in $((t1 - t0)) s"
+done
+
+conda deactivate
+echo "[$(date +%F_%T)] lane $LANE finished"

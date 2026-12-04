@@ -10,3 +10,6 @@ input/*.fa
 logs/
 run_phold.[eo]*
 input/split/
+input/fuso_genomes/
+__pycache__/
+*.pyc
