@@ -18,3 +18,7 @@ GENOMAD_BATCHES = "work/global/genomad_batches"
 GENOMAD_OUT = "work/global/genomad"
 GENOMAD_RESULTS = "results/global/genomad"
 PBS_TEMPLATES = "templates/pbs"
+
+# annotation (Pharokka -> Phold); one tree for prophages (shared by all scopes), one for known phages
+ANNOT_PROPHAGES = "work/global/annotation/prophages"
+ANNOT_KNOWN = "work/known/annotation"

@@ -32,11 +32,28 @@ def _detect(sub):
         a.genomad_dir, a.genome_table, a.out_dir))
 
 
+def _annotate(sub):
+    a = sub.add_parser("annotate", help="stage: Pharokka -> Phold on a directory of FASTAs").add_subparsers(
+        dest="step", required=True)
+    s = a.add_parser("submit", help="submit annotation PBS lanes")
+    s.add_argument("--fasta-dir", required=True, help="one FASTA per sequence, named <id>.<ext>")
+    s.add_argument("--out", default=paths.ANNOT_PROPHAGES)
+    s.add_argument("--lanes", type=int, default=4)
+    s.add_argument("--pattern", default="*.fna", help="file glob inside --fasta-dir")
+    s.add_argument("--strip", default="", help="prefix removed from the id (e.g. phages.part_)")
+    s.add_argument("--cuda", default="2", help="CUDA device index")
+    s.add_argument("--only", default="", help="annotate this id only")
+    s.add_argument("--dry-run", action="store_true")
+    s.set_defaults(run=lambda a: __import__("fusofoundry.annotate.run", fromlist=["x"]).submit(
+        a.fasta_dir, a.out, a.lanes, a.pattern, a.strip, a.cuda, a.only, a.dry_run))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="fuso", description="Fusobacterium prophage pipeline")
     ap.add_argument("--version", action="version", version=f"fuso {__version__}")
     sub = ap.add_subparsers(dest="stage", required=True)
     _detect(sub)
+    _annotate(sub)
     args = ap.parse_args(argv)
     args.run(args)
 
