@@ -16,3 +16,5 @@ __pycache__/
 src/*.egg-info/
 work/
 logs/
+data/
+*.tgz
