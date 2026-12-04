@@ -7,7 +7,7 @@ name = "fusofoundry"
 version = "0.1.0"
 description = "Fusobacterium prophage discovery pipeline"
 requires-python = ">=3.9"
-dependencies = ["pandas", "pyyaml"]
+dependencies = ["pandas", "pyyaml", "biopython"]
 
 [project.scripts]
 fuso = "fusofoundry.cli:main"

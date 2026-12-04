@@ -47,6 +47,23 @@ def _annotate(sub):
     s.set_defaults(run=lambda a: __import__("fusofoundry.annotate.run", fromlist=["x"]).submit(
         a.fasta_dir, a.out, a.lanes, a.pattern, a.strip, a.cuda, a.only, a.dry_run))
 
+    m = a.add_parser("summarize", help="per-prophage annotation summary for a scope")
+    m.add_argument("--scope", help="scope name: reads results/scopes/<scope>/prophages.tsv, "
+                                   "writes annotation_summary.tsv and cds.tsv next to it")
+    m.add_argument("--prophages", help="prophage table with an `id` column (overrides --scope)")
+    m.add_argument("--phold-dir", default=paths.ANNOT_PROPHAGES + "/phold")
+    m.add_argument("--out-dir", help="default: the scope directory")
+
+    def run(a):
+        from fusofoundry.annotate.summarize import summarize
+        base = f"results/scopes/{a.scope}" if a.scope else None
+        table = a.prophages or (base and f"{base}/prophages.tsv")
+        out = a.out_dir or base
+        if not table or not out:
+            raise SystemExit("ERROR: give --scope, or both --prophages and --out-dir")
+        summarize(table, a.phold_dir, out)
+    m.set_defaults(run=run)
+
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="fuso", description="Fusobacterium prophage pipeline")
