@@ -99,6 +99,28 @@ def _cluster(sub):
     c.set_defaults(run=run)
 
 
+def _scope(sub):
+    sc = sub.add_parser("scope", help="stage: scope selection and refinement").add_subparsers(
+        dest="step", required=True)
+    r = sc.add_parser("refine", help="split prophage calls that contain two phages")
+    r.add_argument("--scope", required=True, help="parent scope (needs cds.tsv from annotate summarize)")
+    r.add_argument("--detect", action="store_true", help="list candidates (>= 2 terL genes) and stop")
+    r.add_argument("--ids", nargs="+", help="prophage ids to split")
+    r.add_argument("--out-scope", help="default: <scope>_split")
+
+    def run(a):
+        from fusofoundry.scope import refine as R
+        if a.detect:
+            import pandas as pd
+            pd.set_option("display.width", 200)
+            print(R.detect(f"results/scopes/{a.scope}").to_string())
+            return
+        if not a.ids:
+            raise SystemExit("ERROR: give --ids (see --detect for candidates)")
+        R.refine(a.scope, a.ids, a.out_scope)
+    r.set_defaults(run=run)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="fuso", description="Fusobacterium prophage pipeline")
     ap.add_argument("--version", action="version", version=f"fuso {__version__}")
@@ -106,6 +128,7 @@ def main(argv=None):
     _detect(sub)
     _annotate(sub)
     _cluster(sub)
+    _scope(sub)
     args = ap.parse_args(argv)
     args.run(args)
 
