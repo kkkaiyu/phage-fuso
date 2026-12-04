@@ -48,7 +48,7 @@ This repository holds the groundwork: curating known *Fusobacterium* phage genom
 † Released after Evo 2 (19 Feb 2025), but still `related` to older genomes in IMG/VR, so later release does not mean a new sequence family. Names come from `config/phage_names.tsv` and `data/phages/names.tsv` and are blank where none is recorded.
 <!-- TABLE:END -->
 
-Full table: [`results/candidates.csv`](results/candidates.csv). KR131711.1 and KR131712.1 are two scaffolds (supercont1.1 and supercont1.2) of the same Funu2 assembly according to the NCBI record, so the 24 records represent 23 distinct phages.
+Full table: [`results/known/known_phages.tsv`](results/known/known_phages.tsv). KR131711.1 and KR131712.1 are two scaffolds (supercont1.1 and supercont1.2) of the same Funu2 assembly according to the NCBI record, so the 24 records represent 23 distinct phages.
 
 ## What the data show so far
 
@@ -67,7 +67,7 @@ Full table: [`results/candidates.csv`](results/candidates.csv). KR131711.1 and K
 ## RBP candidates (exploratory)
 
 Receptor-binding protein (RBP) candidates were extracted from the Phold annotation (`scripts/extract_rbp_candidates.py`).
-The current files in `results/rbp_candidates.*` list 37 tier A proteins annotated as tail fibre / tail spike / similar, plus
+The current files in `results/known/rbp_candidates.*` list 37 tier A proteins annotated as tail fibre / tail spike / similar, plus
 lower-confidence tiers (see [docs/rbp_notes.md](docs/rbp_notes.md); the tier C length floor of 150 aa is a heuristic).
 
 Tier A proteins group into 20 sequence clusters (mmseqs2, 50% identity, 80% coverage; exploratory thresholds): 10 clusters
@@ -75,7 +75,7 @@ with 2-5 members and 10 singletons. Several genomes carry three diverged tail-fi
 ~180 kb genomes do not necessarily share an RBP cluster, so whole-genome similarity does not predict RBP type.
 Sequence similarity does not show shared host range.
 
-![Tier A RBP clusters per genome](results/figures/rbp_cluster_heatmap.png)
+![Tier A RBP clusters per genome](results/known/rbp/rbp_cluster_heatmap.png)
 
 A structure trial with ESMFold monomers and RBPseg did not give usable models for the longer fibres (details and numbers in
 [docs/rbp_notes.md](docs/rbp_notes.md)).
@@ -84,11 +84,7 @@ A structure trial with ESMFold monomers and RBPseg did not give usable models fo
 
 | File | Content |
 |---|---|
-| `results/candidates.csv` | The table above |
-| `results/annotation_summary.csv` | Pharokka summary per genome |
-| `results/phold_summary.csv` | Phold summary per genome |
-| `results/bacphlip_summary.csv` | Lifestyle prediction merged with annotation and IMG/VR class |
-| `results/taxmyphage_summary.csv` | taxMyPhage genus and species calls |
+| `results/known/known_phages.tsv` | The table above, with taxMyPhage, BACPHLIP, IMG/VR and Phold columns merged |
 
 ## Limitations
 
