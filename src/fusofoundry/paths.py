@@ -22,3 +22,7 @@ PBS_TEMPLATES = "templates/pbs"
 # annotation (Pharokka -> Phold); one tree for prophages (shared by all scopes), one for known phages
 ANNOT_PROPHAGES = "work/global/annotation/prophages"
 ANNOT_KNOWN = "work/known/annotation"
+
+# scratch space (never the shared /tmp); override with the FUSO_TMP environment variable
+import os as _os
+TMP_ROOT = _os.environ.get("FUSO_TMP", "/data1/Kai/tmp")

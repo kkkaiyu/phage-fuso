@@ -127,6 +127,36 @@ def _scope(sub):
     r.set_defaults(run=run)
 
 
+def _acquire(sub):
+    ac = sub.add_parser("acquire", help="stage 0: download genomes / known phages").add_subparsers(
+        dest="step", required=True)
+    g = ac.add_parser("genomes", help="download all assemblies of a taxon from NCBI and build genome_table.tsv")
+    g.add_argument("--dir", default=os.path.dirname(paths.GENOME_TABLE), help="data directory")
+    g.add_argument("--taxon", default="Fusobacterium")
+    g.add_argument("--workers", type=int, default=5)
+    g.add_argument("--table-only", action="store_true", help="skip the download, rebuild genome_table.tsv")
+    g.add_argument("--dry-run", action="store_true", help="print the NCBI commands only")
+
+    ph = ac.add_parser("phages", help="fetch known phage sequences from GenBank by accession list")
+    ph.add_argument("--acc", required=True, help="accession list, one per line (e.g. final_acc.txt)")
+    ph.add_argument("--out", default="data/phages")
+    ph.add_argument("--meta", help="NCBI Virus table (Accession, Completeness, ...) to check against")
+    ph.add_argument("--batch", type=int, default=100)
+    ph.add_argument("--exclude", nargs="+", default=[], metavar="ACC",
+                    help="accessions to drop from the list (e.g. a RefSeq copy of a GenBank record)")
+    ph.set_defaults(run=lambda a: __import__("fusofoundry.acquire.phages", fromlist=["x"]).fetch(
+        a.acc, a.out, a.meta, a.batch, a.exclude))
+
+    def run(a):
+        from fusofoundry.acquire import genomes
+        d = os.path.abspath(a.dir)
+        if not a.table_only:
+            genomes.download(d, a.taxon, a.workers, a.dry_run)
+        if not a.dry_run:
+            genomes.build_table(d)
+    g.set_defaults(run=run)
+
+
 def main(argv=None):
     import sys
     argv = sys.argv[1:] if argv is None else list(argv)
@@ -140,6 +170,7 @@ def main(argv=None):
     _annotate(sub)
     _cluster(sub)
     _scope(sub)
+    _acquire(sub)
     args = ap.parse_args(argv)
     args.run(args)
 
