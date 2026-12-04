@@ -7,13 +7,12 @@ representative per subgroup (the member with the highest mean ANI to the others)
 subgroups first. Maps are mirrored when needed so the large terminase (terL) reads left to right;
 they are NOT aligned to each other, so compare gene order and content, not absolute positions.
 
-Reuses colours, function groups, key-gene labels and arrows from plot_prophage_annot.py.
+Shares colours and arrows with the other figures (plots/style.py) and the function groups with the summaries.
 
 Outputs (in --out-dir): cluster_maps_<tag>_{light,dark}.png and cluster_maps_<tag>.tsv
 """
 import argparse
 import os
-import sys
 
 import matplotlib
 
@@ -23,8 +22,8 @@ import pandas as pd
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from plot_prophage_annot import GROUPS, KB, THEMES, arrow, group_of, read_cds, short_label  # noqa: E402
+from ..annotate.cds import GROUPS, group_of, read_cds, short_label  # noqa: E402
+from .style import KB, THEMES, arrow  # noqa: E402
 
 
 def components(ids, e, thr):
@@ -61,18 +60,26 @@ def ani_between(e, x, y):
     return float(s.ani.iloc[0]) if len(s) else float("nan")
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--clusters", required=True)
-    ap.add_argument("--edges", required=True)
-    ap.add_argument("--phold-dir", required=True)
+    ap.add_argument("--scope", help="fills --clusters/--edges/--out-dir from results/scopes/<scope>/")
+    ap.add_argument("--clusters")
+    ap.add_argument("--edges")
+    ap.add_argument("--phold-dir", default="work/global/annotation/prophages/phold")
     ap.add_argument("--cluster", required=True, help="e.g. C001")
     ap.add_argument("--ani", type=float, default=97.0)
     ap.add_argument("--max-tracks", type=int, default=5)
     ap.add_argument("--include", nargs="*", default=[], help="extra prophage ids to draw as tracks")
     ap.add_argument("--tag", default=None)
-    ap.add_argument("--out-dir", required=True)
-    a = ap.parse_args()
+    ap.add_argument("--out-dir")
+    a = ap.parse_args(argv)
+    if a.scope:
+        base = f"results/scopes/{a.scope}"
+        a.clusters = a.clusters or f"{base}/clusters.tsv"
+        a.edges = a.edges or f"{base}/skani_edges.tsv"
+        a.out_dir = a.out_dir or f"{base}/figures"
+    if not (a.clusters and a.edges and a.out_dir):
+        ap.error("give --scope, or --clusters --edges --out-dir")
     tag = a.tag or a.cluster
 
     c = pd.read_csv(a.clusters, sep="\t")
@@ -115,6 +122,7 @@ def main():
     pd.DataFrame(rows).to_csv(os.path.join(a.out_dir, f"cluster_maps_{tag}.tsv"), sep="\t", index=False)
 
     maxlen = max(t["plen"] for t in tracks)
+    scale = max(1.0, maxlen / 42000.0)  # label/arrow sizes are calibrated for ~40 kb tracks
     for theme, col in THEMES.items():
         cols = col["hues"] + [col["neutral"]]
         n = len(tracks)
@@ -133,13 +141,13 @@ def main():
             ax.plot([0, t["plen"]], [0, 0], color=col["grid"], lw=1, zorder=0)
             last = [-1e9] * 4
             for _, gx in t["cds"].sort_values("start").iterrows():
-                arrow(ax, gx["start"], gx["end"], gx["strand"], cols[gx["group"]], col["surface"])
+                arrow(ax, gx["start"], gx["end"], gx["strand"], cols[gx["group"]], col["surface"], head=450 * scale)
                 if not gx["label"]:
                     continue
                 mid = (gx["start"] + gx["end"]) / 2
-                w = 205 * len(gx["label"]) + 350
+                w = scale * (205 * len(gx["label"]) + 350)
                 for lv in range(4):
-                    if mid - w / 2 > last[lv] + 100:
+                    if mid - w / 2 > last[lv] + 100 * scale:
                         y = 0.75 + 0.40 * lv
                         ax.plot([mid, mid], [0.5, y], color=col["muted"], lw=0.6)
                         ax.text(mid, y + 0.04, gx["label"], ha="center", va="bottom", fontsize=8, color=col["ink"])
@@ -166,6 +174,3 @@ def main():
         plt.close(fig)
         print("wrote", out)
 
-
-if __name__ == "__main__":
-    main()

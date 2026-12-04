@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Overview of prophage groups: one stacked bar per non-singleton group, coloured by host taxon.
 
-Groups are single-linkage connected components (see cluster_prophages.py), so each
+Groups are single-linkage connected components (see `fuso cluster`), so each
 row also prints the minimum pairwise ANI inside the group when a summary table is given.
 Known phages are not counted in the bars; they are marked with a diamond and named.
 
@@ -84,14 +84,24 @@ def draw(rows, single, mode, path, title):
     plt.close(fig)
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument('--clusters', required=True, help='Fnu_wide2_clusters.tsv')
-    ap.add_argument('--summary', default=None, help='Fnu_wide2_cluster_summary.tsv (for min ANI)')
-    ap.add_argument('--tag', default='Fnu_wide2')
+    ap.add_argument('--scope', help='fills the paths from results/scopes/<scope>/ and the tag')
+    ap.add_argument('--clusters', help='clusters.tsv')
+    ap.add_argument('--summary', default=None, help='cluster_summary.tsv (for min ANI)')
+    ap.add_argument('--tag', default=None)
     ap.add_argument('--min-size', type=int, default=2, help='smallest group size to draw (prophages, known phages excluded)')
-    ap.add_argument('--out-dir', required=True)
-    a = ap.parse_args()
+    ap.add_argument('--out-dir')
+    a = ap.parse_args(argv)
+    if a.scope:
+        base = f'results/scopes/{a.scope}'
+        a.clusters = a.clusters or f'{base}/clusters.tsv'
+        a.summary = a.summary or f'{base}/cluster_summary.tsv'
+        a.out_dir = a.out_dir or f'{base}/figures'
+        a.tag = a.tag or a.scope
+    if not (a.clusters and a.out_dir):
+        ap.error('give --scope, or --clusters and --out-dir')
+    a.tag = a.tag or 'clusters'
     os.makedirs(a.out_dir, exist_ok=True)
 
     c = pd.read_csv(a.clusters, sep='\t')
@@ -131,6 +141,3 @@ def main():
              os.path.join(a.out_dir, f'cluster_overview_{a.tag}_{mode}.png'), title)
     print(f'drew {len(big)} groups; {single_txt}')
 
-
-if __name__ == '__main__':
-    main()

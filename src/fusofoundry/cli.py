@@ -194,12 +194,21 @@ def _known(sub):
     b.set_defaults(run=run_b)
 
 
+def _plot(sub):
+    pl = sub.add_parser("plot", help="figures").add_subparsers(dest="step", required=True)
+    pl.add_parser("overview", help="stacked bars of the prophage groups by host taxon")
+    pl.add_parser("maps", help="gene maps of representatives of one group")
+
+
 def main(argv=None):
     import sys
     argv = sys.argv[1:] if argv is None else list(argv)
-    if argv[:2] == ["scope", "select"]:  # own option set (--config ...), not parsed here
-        from fusofoundry.scope.select import main as select_main
-        return select_main(argv[2:])
+    passthrough = {("scope", "select"): "fusofoundry.scope.select",   # own option sets, not parsed here
+                   ("plot", "overview"): "fusofoundry.plots.overview",
+                   ("plot", "maps"): "fusofoundry.plots.maps"}
+    if tuple(argv[:2]) in passthrough:
+        import importlib
+        return importlib.import_module(passthrough[tuple(argv[:2])]).main(argv[2:])
     ap = argparse.ArgumentParser(prog="fuso", description="Fusobacterium prophage pipeline")
     ap.add_argument("--version", action="version", version=f"fuso {__version__}")
     sub = ap.add_subparsers(dest="stage", required=True)
@@ -209,6 +218,7 @@ def main(argv=None):
     _scope(sub)
     _acquire(sub)
     _known(sub)
+    _plot(sub)
     args = ap.parse_args(argv)
     args.run(args)
 
