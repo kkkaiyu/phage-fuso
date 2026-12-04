@@ -1,5 +1,6 @@
 """`fuso` command line. One sub-command group per pipeline stage."""
 import argparse
+import os
 
 from . import __version__, paths
 
@@ -65,12 +66,46 @@ def _annotate(sub):
     m.set_defaults(run=run)
 
 
+def _cluster(sub):
+    c = sub.add_parser("cluster", help="stage: skani clustering of a scope's prophages (+ known phages)")
+    c.add_argument("--scope", help="reads results/scopes/<scope>/{prophages/,annotation_summary.tsv}, "
+                                   "writes clusters.tsv etc. there; work files in work/scopes/<scope>/skani")
+    c.add_argument("--fna-dir", help="directory of <id>.fna (overrides the scope default)")
+    c.add_argument("--summary", help="annotation_summary.tsv (overrides the scope default)")
+    c.add_argument("--out-dir")
+    c.add_argument("--work-dir")
+    c.add_argument("--genome-table", default=paths.GENOME_TABLE)
+    c.add_argument("--known", help="FASTA of known phages to include")
+    c.add_argument("--known-min-len", type=int, default=5000)
+    c.add_argument("--skani", default="skani")
+    c.add_argument("--skani-table", help="reuse an existing skani table, skip running skani")
+    c.add_argument("--ani", type=float, default=95.0)
+    c.add_argument("--af", type=float, default=85.0)
+    c.add_argument("--threads", type=int, default=16)
+    c.add_argument("--limit", type=int, default=0, help="only the first N sequences (trial run)")
+
+    def run(a):
+        from fusofoundry.cluster.skani import cluster
+        sc = a.scope
+        fna = a.fna_dir or (sc and f"results/scopes/{sc}/prophages")
+        summ = a.summary or (sc and f"results/scopes/{sc}/annotation_summary.tsv")
+        out = a.out_dir or (sc and f"results/scopes/{sc}")
+        work = a.work_dir or (sc and f"work/scopes/{sc}/skani")
+        if not (fna and summ and out and work):
+            raise SystemExit("ERROR: give --scope, or --fna-dir --summary --out-dir --work-dir")
+        gt = a.genome_table if os.path.exists(a.genome_table) else None
+        cluster(fna, summ, work, out, gt, a.known, a.known_min_len, a.skani, a.skani_table,
+                a.ani, a.af, a.threads, a.limit)
+    c.set_defaults(run=run)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="fuso", description="Fusobacterium prophage pipeline")
     ap.add_argument("--version", action="version", version=f"fuso {__version__}")
     sub = ap.add_subparsers(dest="stage", required=True)
     _detect(sub)
     _annotate(sub)
+    _cluster(sub)
     args = ap.parse_args(argv)
     args.run(args)
 
