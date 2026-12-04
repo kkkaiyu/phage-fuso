@@ -102,6 +102,9 @@ def _cluster(sub):
 def _scope(sub):
     sc = sub.add_parser("scope", help="stage: scope selection and refinement").add_subparsers(
         dest="step", required=True)
+    sl = sc.add_parser("select", help="select genomes and prophages for a scope from a YAML config")
+    sl.set_defaults(run=None)  # handled in main(): arguments go straight to select.main
+
     r = sc.add_parser("refine", help="split prophage calls that contain two phages")
     r.add_argument("--scope", required=True, help="parent scope (needs cds.tsv from annotate summarize)")
     r.add_argument("--detect", action="store_true", help="list candidates (>= 2 terL genes) and stop")
@@ -122,6 +125,11 @@ def _scope(sub):
 
 
 def main(argv=None):
+    import sys
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if argv[:2] == ["scope", "select"]:  # own option set (--config ...), not parsed here
+        from fusofoundry.scope.select import main as select_main
+        return select_main(argv[2:])
     ap = argparse.ArgumentParser(prog="fuso", description="Fusobacterium prophage pipeline")
     ap.add_argument("--version", action="version", version=f"fuso {__version__}")
     sub = ap.add_subparsers(dest="stage", required=True)

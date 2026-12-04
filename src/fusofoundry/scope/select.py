@@ -1,12 +1,11 @@
-#!/usr/bin/env python3
 """Pick the genomes and prophages of one research scope (e.g. F. nucleatum) from the full run.
 
 geNomad is run once on every genome (expensive). Everything downstream runs on a *scope*: a named
 subset defined in a YAML config. This script applies the config and writes one self-contained scope
 folder, so different scopes never overwrite each other and every result can be traced to its config.
 
-    python scripts/select_scope.py --config config/scopes/nucleatum.yaml --dry-run   # preview only
-    python scripts/select_scope.py --config config/scopes/nucleatum.yaml             # write
+    fuso scope select --config config/scopes/nucleatum.yaml --dry-run   # preview only
+    fuso scope select --config config/scopes/nucleatum.yaml             # write
 
 Steps (each one is counted in funnel.tsv):
   genomes   1 species / organism match  2 explicit exclusions  3 quality filters  4 one assembly per strain
@@ -243,12 +242,12 @@ def select_genomes(cfg, funnel):
     return sel, out_of_scope_in_species.drop(columns=["_species", "_org"])
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="fuso scope select", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", required=True)
     ap.add_argument("--dry-run", action="store_true", help="print the selection and stop, write nothing")
     ap.add_argument("--force", action="store_true", help="overwrite an existing scope folder")
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
 
     cfg = load_config(a.config)
     gcfg, pcfg = cfg["genomes"], cfg["prophages"]
@@ -373,7 +372,7 @@ def main():
     shutil.copy(a.config, os.path.join(out_dir, "scope.yaml"))
     manifest = {
         "scope": cfg["scope"]["name"], "created": datetime.datetime.now().isoformat(timespec="seconds"),
-        "command": " ".join(sys.argv), "python": platform.python_version(), "pandas": pd.__version__,
+        "command": "fuso scope select " + " ".join(argv if argv is not None else sys.argv[1:]), "python": platform.python_version(), "pandas": pd.__version__,
         "config_resolved": cfg,
         "inputs": {k: {"path": p, "bytes": os.path.getsize(p), "sha256": sha256(p)}
                    for k, p in (("genome_table", gcfg["table"]), ("virus_summary", pcfg["virus_summary"]))},
@@ -391,6 +390,3 @@ def main():
             out["length"].min() / 1e3, out["length"].median() / 1e3, out["length"].max() / 1e3))
     print("written to", out_dir)
 
-
-if __name__ == "__main__":
-    main()
