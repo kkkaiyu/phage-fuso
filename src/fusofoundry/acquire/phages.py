@@ -6,7 +6,7 @@ records are duplicates of each other); the list is the record of that decision.
 
 Writes to <out>:
   phages.fa            all records, in the order of the accession list
-  split/<id>.fa        one FASTA per record (input for `fuso annotate submit --pattern '*.fa'`)
+  split/<id>.fa        one FASTA per record, header = accession only (input for `fuso annotate submit --pattern '*.fa'`)
   accessions.txt       the list used (after --exclude)
   excluded.txt         accessions dropped by --exclude (e.g. a RefSeq copy of a GenBank record)
 If --meta is given (the table downloaded by hand from NCBI Virus: Accession, Completeness,
@@ -101,7 +101,9 @@ def fetch(acc_file, out, meta=None, batch=100, exclude=()):
             desc, seq = got[a]
             rec = f">{a} {desc}\n{wrap(seq)}\n"
             fa.write(rec)
-            (out / "split" / f"{a}.fa").write_text(rec)
+            # annotation input: accession only. The NCBI description ends up in the GenBank DEFINITION
+            # line, and Phold refuses a DEFINITION that contains ':' (it did for ON464763.1, PV175345.1).
+            (out / "split" / f"{a}.fa").write_text(f">{a}\n{wrap(seq)}\n")
     (out / "accessions.txt").write_text("\n".join(ids) + "\n")
     (out / "excluded.txt").write_text("\n".join(dropped) + ("\n" if dropped else ""))
     lens = {a: len(got[a][1]) for a in ids}
