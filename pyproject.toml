@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fusofoundry"
+version = "0.1.0"
+description = "Fusobacterium prophage discovery pipeline"
+requires-python = ">=3.9"
+dependencies = ["pandas", "pyyaml"]
+
+[project.scripts]
+fuso = "fusofoundry.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

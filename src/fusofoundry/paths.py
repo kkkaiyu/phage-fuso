@@ -1,0 +1,20 @@
+"""Project layout. All stage defaults live here; every CLI option can override them."""
+from pathlib import Path
+
+
+def repo_root(start=None) -> Path:
+    """Nearest parent of the working directory that holds pyproject.toml."""
+    p = Path(start or Path.cwd()).resolve()
+    for d in [p, *p.parents]:
+        if (d / "pyproject.toml").exists():
+            return d
+    raise SystemExit("ERROR: run fuso inside the phage-fuso repository (no pyproject.toml found)")
+
+
+# New layout (see manual): data/ work/ results/, each split into global and per-scope.
+GENOMES_DIR = "data/genomes/fna"
+GENOME_TABLE = "data/genomes/genome_table.tsv"
+GENOMAD_BATCHES = "work/global/genomad_batches"
+GENOMAD_OUT = "work/global/genomad"
+GENOMAD_RESULTS = "results/global/genomad"
+PBS_TEMPLATES = "templates/pbs"
