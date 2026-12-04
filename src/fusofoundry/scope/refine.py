@@ -41,8 +41,12 @@ def detect(scope_dir, min_terl=2):
     return t.sort_values("length", ascending=False)
 
 
-def refine(scope, ids, out_scope=None, root="results/scopes"):
+def refine(scope, ids, out_scope=None, root="results/scopes", manual_cuts=None):
     root = Path(root)
+    manual_cuts = manual_cuts or {}
+    bad = [i for i in manual_cuts if i not in ids]
+    if bad:
+        sys.exit(f"ERROR: --cut given for ids not in --ids: {bad}")
     src = root / scope
     out_scope = out_scope or f"{scope}_split"
     dst = root / out_scope
@@ -54,7 +58,7 @@ def refine(scope, ids, out_scope=None, root="results/scopes"):
     if missing:
         sys.exit(f"ERROR: not in {scope}: {missing}")
 
-    cuts = {}
+    cuts, methods = {}, {}
     for pid in ids:
         d = cds[cds["id"] == pid].sort_values("start").reset_index(drop=True)
         seq = _seq(src / "prophages" / f"{pid}.fna")
@@ -76,9 +80,22 @@ def refine(scope, ids, out_scope=None, root="results/scopes"):
             if abs(gm - mid) <= WINDOW and end1 < gm < start2 and g1 - g0 > best_gap:
                 best, best_gap = gm, g1 - g0
         cut = int(best)
+        method = "auto"
+        strands = {u: int(st[st.unit == u]["strand"].mode().iloc[0]) for u in (0, 1)} if "strand" in st else {}
+        if pid in manual_cuts:
+            cut, method = int(manual_cuts[pid]), "manual"
+            if not end1 < cut < start2:
+                sys.exit(f"ERROR: {pid}: --cut {cut} is not between the two structural units "
+                         f"({int(end1)}..{int(start2)})")
+        elif len(set(strands.values())) == 2:
+            print(f"WARNING {pid}: the two units lie on opposite strands ({strands[0]:+d} / {strands[1]:+d}); "
+                  f"the midpoint/gap rule may be off by kb. Look for the strand switch between "
+                  f"{int(end1)} and {int(start2)} and use --cut {pid}=<position>.", file=sys.stderr)
         cuts[pid] = dict(id=pid, length=len(seq), cut=cut, len_a=cut, len_b=len(seq) - cut,
-                         end_unit1=int(end1), start_unit2=int(start2), gap_at_cut=int(best_gap))
-        print(f"{pid}: cut {cut} (a={cut}, b={len(seq) - cut}), gap {best_gap}")
+                         end_unit1=int(end1), start_unit2=int(start2),
+                         gap_at_cut=int(best_gap) if method == "auto" else -1)
+        methods[pid] = method
+        print(f"{pid}: cut {cut} (a={cut}, b={len(seq) - cut}), gap {best_gap if method == 'auto' else '-'}, {method}")
     if not cuts:
         sys.exit("ERROR: nothing was split")
 
@@ -119,6 +136,7 @@ def refine(scope, ids, out_scope=None, root="results/scopes"):
     (dst / "prophages.fna").write_text("".join(fa))
     pd.DataFrame(list(cuts.values())).to_csv(dst / "split_table.tsv", sep="\t", index=False)
     (dst / "refine.json").write_text(json.dumps(
-        {"parent_scope": scope, "split_ids": list(cuts), "cuts": cuts, "window_bp": WINDOW}, indent=2))
+        {"parent_scope": scope, "split_ids": list(cuts), "cuts": cuts, "cut_method": methods,
+         "window_bp": WINDOW}, indent=2))
     print(f"{len(p)} -> {len(t)} prophages; split {len(cuts)}; wrote {dst}")
     print(f"next: fuso annotate submit --fasta-dir {dst}/prophages   (only the new halves need annotating)")

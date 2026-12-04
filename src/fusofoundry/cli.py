@@ -109,6 +109,8 @@ def _scope(sub):
     r.add_argument("--scope", required=True, help="parent scope (needs cds.tsv from annotate summarize)")
     r.add_argument("--detect", action="store_true", help="list candidates (>= 2 terL genes) and stop")
     r.add_argument("--ids", nargs="+", help="prophage ids to split")
+    r.add_argument("--cut", nargs="+", metavar="ID=POS", default=[],
+                   help="manual cut position (bp in the prophage) instead of the automatic one")
     r.add_argument("--out-scope", help="default: <scope>_split")
 
     def run(a):
@@ -120,7 +122,8 @@ def _scope(sub):
             return
         if not a.ids:
             raise SystemExit("ERROR: give --ids (see --detect for candidates)")
-        R.refine(a.scope, a.ids, a.out_scope)
+        cuts = dict((x.split('=')[0], int(x.split('=')[1])) for x in a.cut)
+        R.refine(a.scope, a.ids, a.out_scope, manual_cuts=cuts)
     r.set_defaults(run=run)
 
 
