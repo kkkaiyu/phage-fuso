@@ -8,13 +8,11 @@ Figure 1  genomad_qc_overview_{light,dark}.png
 Figure 2  genomad_virus_per_genome_{light,dark}.png
     Distribution of predicted virus sequences per genome, one panel per
     assembly level (percent of genomes, so panels with different n compare).
-Table     genomad_qc_by_topology.tsv  (the table view behind figure 1)
+Table     genomad_qc_by_topology.tsv  (the table view behind figure 1; written
+          one level above --out-dir)
 
 Usage:
-    python scripts/plot_genomad_qc.py \
-        --virus results/genomad_virus_summary.tsv \
-        --per-genome results/genomad_per_genome.tsv \
-        --out-dir results/figures
+    fuso plot genomad-qc            # defaults: results/global/genomad/{virus_summary,per_genome}.tsv
 """
 import argparse
 import os
@@ -189,12 +187,12 @@ def fig_per_genome(pg, t, path):
     plt.close(fig)
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--virus", required=True)
-    ap.add_argument("--per-genome", required=True)
-    ap.add_argument("--out-dir", required=True)
-    a = ap.parse_args()
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="fuso plot genomad-qc")
+    ap.add_argument("--virus", default="results/global/genomad/virus_summary.tsv")
+    ap.add_argument("--per-genome", default="results/global/genomad/per_genome.tsv")
+    ap.add_argument("--out-dir", default="results/global/genomad/figures")
+    a = ap.parse_args(argv)
     os.makedirs(a.out_dir, exist_ok=True)
     v = pd.read_csv(a.virus, sep="\t", low_memory=False)
     pg = pd.read_csv(a.per_genome, sep="\t", low_memory=False)

@@ -10,11 +10,7 @@ Box colour = virus_score (one blue ramp; dark theme flips the direction so
 higher scores are brighter on the dark surface).
 
 Usage:
-    python scripts/plot_provirus_map.py \
-        --virus results/genomad_virus_summary.tsv \
-        --genome-table input/fuso_genomes/genome_table.tsv \
-        --species "Fusobacterium nucleatum" \
-        --out-dir results/figures [--max-tracks 25] [--html]
+    fuso plot provirus-map --species "Fusobacterium nucleatum" [--max-tracks 25] [--html]
 Outputs: provirus_map_<species>_<page>_{light,dark}.png (+ _light.html with --html)
          provirus_map_<species>.tsv  (the plotted proviruses; table view)
 """
@@ -51,17 +47,17 @@ def track_label(row, n_prov):
     return f"{row['accession']}  {tail}".strip() + f"   ({n_prov} provirus{'es' if n_prov != 1 else ''})"
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--virus", required=True)
-    ap.add_argument("--genome-table", required=True)
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="fuso plot provirus-map")
+    ap.add_argument("--virus", default="results/global/genomad/virus_summary.tsv")
+    ap.add_argument("--genome-table", default="data/genomes/genome_table.tsv")
     ap.add_argument("--species", required=True)
     ap.add_argument("--levels", default="Complete Genome,Chromosome")
     ap.add_argument("--max-seqs", type=int, default=1, help="keep genomes with <= this many sequences")
     ap.add_argument("--max-tracks", type=int, default=25, help="genomes per figure")
-    ap.add_argument("--out-dir", required=True)
+    ap.add_argument("--out-dir", default="results/global/genomad/figures")
     ap.add_argument("--html", action="store_true", help="also write an interactive HTML viewer")
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
     os.makedirs(a.out_dir, exist_ok=True)
 
     gt = pd.read_csv(a.genome_table, sep="\t", low_memory=False)

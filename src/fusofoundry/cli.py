@@ -198,6 +198,8 @@ def _plot(sub):
     pl = sub.add_parser("plot", help="figures").add_subparsers(dest="step", required=True)
     pl.add_parser("overview", help="stacked bars of the prophage groups by host taxon")
     pl.add_parser("maps", help="gene maps of representatives of one group")
+    pl.add_parser("genomad-qc", help="geNomad QC overview and per-genome distribution figures")
+    pl.add_parser("provirus-map", help="linear provirus map per genome (single-contig genomes)")
 
 
 def main(argv=None):
@@ -205,7 +207,9 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else list(argv)
     passthrough = {("scope", "select"): "fusofoundry.scope.select",   # own option sets, not parsed here
                    ("plot", "overview"): "fusofoundry.plots.overview",
-                   ("plot", "maps"): "fusofoundry.plots.maps"}
+                   ("plot", "maps"): "fusofoundry.plots.maps",
+                   ("plot", "genomad-qc"): "fusofoundry.plots.genomad_qc",
+                   ("plot", "provirus-map"): "fusofoundry.plots.provirus_map"}
     if tuple(argv[:2]) in passthrough:
         import importlib
         return importlib.import_module(passthrough[tuple(argv[:2])]).main(argv[2:])
