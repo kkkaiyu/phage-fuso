@@ -14,3 +14,5 @@ input/fuso_genomes/
 __pycache__/
 *.pyc
 src/*.egg-info/
+work/
+logs/

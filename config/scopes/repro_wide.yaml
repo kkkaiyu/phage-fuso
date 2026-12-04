@@ -17,8 +17,8 @@ genomes:
   collapse_strains: true
 
 prophages:
-  virus_summary: results/genomad_virus_summary.tsv
-  per_genome: results/genomad_per_genome.tsv
+  virus_summary: results/global/genomad/virus_summary.tsv
+  per_genome: results/global/genomad/per_genome.tsv
   provirus_only: true
   min_virus_score: 0.8
   min_hallmarks: 1
