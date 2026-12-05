@@ -12,7 +12,7 @@ Steps (each one is counted in funnel.tsv):
   prophages 5 geNomad calls of the kept genomes  6 provirus only  7 score  8 hallmarks  9 length / contig end
 Safety checks: unknown config keys are errors, a scope that matches no genome stops with the species that
 do exist, genomes without a FASTA or never run through geNomad are reported, an existing output folder is
-never overwritten without --force.
+never overwritten without --force (which replaces only the files listed below; results of later stages stay).
 
 Writes to <output.dir> (default results/scopes/<scope.name>/):
   scope.yaml, scope_manifest.json   config used + inputs (sha256), counts, versions
@@ -242,6 +242,11 @@ def select_genomes(cfg, funnel):
     return sel, out_of_scope_in_species.drop(columns=["_species", "_org"])
 
 
+OWN_FILES = ["scope.yaml", "scope_manifest.json", "funnel.tsv", "genomes.tsv", "genomes_excluded.tsv",
+             "prophages.tsv", "prophages.fna", "prophages_excluded.tsv"]
+DOWNSTREAM = ["annotation_summary.tsv", "cds.tsv", "clusters.tsv", "cluster_summary.tsv", "skani_edges.tsv"]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="fuso scope select", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", required=True)
@@ -321,11 +326,20 @@ def main(argv=None):
     if a.dry_run:
         print("\n--dry-run: nothing written")
         return
+    old_ids, downstream = None, []
     if os.path.exists(out_dir) and os.listdir(out_dir):
         if not a.force:
             die(f"{out_dir} already has files; use --force to overwrite")
-        shutil.rmtree(out_dir)
-    os.makedirs(os.path.join(out_dir, "prophages"))
+        # --force replaces only what this command writes; results of later stages are kept
+        old = os.path.join(out_dir, "prophages.tsv")
+        if os.path.exists(old):
+            old_ids = set(pd.read_csv(old, sep="\t")["id"].astype(str))
+        downstream = [f for f in DOWNSTREAM if os.path.exists(os.path.join(out_dir, f))]
+        for f in OWN_FILES:
+            if os.path.exists(os.path.join(out_dir, f)):
+                os.remove(os.path.join(out_dir, f))
+        shutil.rmtree(os.path.join(out_dir, "prophages"), ignore_errors=True)
+    os.makedirs(os.path.join(out_dir, "prophages"), exist_ok=True)
 
     info = sel.set_index("accession")
     rows, allfa = [], []
@@ -362,6 +376,12 @@ def main(argv=None):
     if pcfg["drop_touching_contig_end"]:
         funnel.append(("10 not touching a contig end", len(out)))
     out.to_csv(os.path.join(out_dir, "prophages.tsv"), sep="\t", index=False)
+    if downstream:
+        if old_ids is not None and old_ids == set(out["id"].astype(str)):
+            print(f"kept results of later stages (the selection is unchanged): {', '.join(downstream)}")
+        else:
+            print(f"WARNING: {', '.join(downstream)} were made from the PREVIOUS selection and were kept.\n"
+                  "         Re-run `fuso annotate summarize` and `fuso cluster` for this scope before using them.")
     with open(os.path.join(out_dir, "prophages.fna"), "w") as fh:
         fh.write("".join(allfa))
     v[v["reason"] != ""].drop(columns=[c for c in v.columns if c.startswith("_")]).to_csv(
