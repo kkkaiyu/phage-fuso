@@ -45,8 +45,11 @@ def _annotate(sub):
     s.add_argument("--cuda", default="2", help="CUDA device index")
     s.add_argument("--only", default="", help="annotate this id only")
     s.add_argument("--dry-run", action="store_true")
+    s.add_argument("--register", action="store_true",
+                   help="only check ids against the annotated sequences and write the markers; submit nothing")
     s.set_defaults(run=lambda a: __import__("fusofoundry.annotate.run", fromlist=["x"]).submit(
-        a.fasta_dir, a.out, a.lanes, a.pattern, a.strip, a.cuda, a.only, a.dry_run))
+        a.fasta_dir, a.out, a.lanes, a.pattern, a.strip, a.cuda, a.only, a.dry_run,
+        register_only=a.register))
 
     m = a.add_parser("summarize", help="per-prophage annotation summary for a scope")
     m.add_argument("--scope", help="scope name: reads results/scopes/<scope>/prophages.tsv, "
