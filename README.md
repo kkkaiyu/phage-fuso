@@ -13,6 +13,32 @@ This repository holds the groundwork: curating known *Fusobacterium* phage genom
 
 ![FusoFoundry workflow](results/figures/workflow.png)
 
+The pipeline is a Python package (`fusofoundry`) with one command, `fuso`. Every stage has default paths, so a run looks like this:
+
+```bash
+pip install -e .                                   # env phage-annot2
+
+# once: genomes, geNomad on all genomes, known phages
+fuso acquire genomes
+fuso detect batch && fuso detect submit && fuso detect aggregate
+fuso acquire phages
+fuso known taxmyphage && fuso known bacphlip && fuso known imgvr-classify
+fuso known table --readme README.md                # rebuilds the table below
+
+# per scope (config/scopes/<name>.yaml): which genomes and prophages to keep
+fuso scope select --config config/scopes/nucleatum.yaml
+fuso annotate submit --fasta-dir results/scopes/nucleatum/prophages --pattern '*.fna'
+fuso annotate summarize --scope nucleatum
+fuso cluster --scope nucleatum --known data/phages/phages.fa
+fuso plot overview --scope nucleatum
+
+# receptor-binding protein candidates from the known phages
+fuso rbp extract --min-aa 150 --anchor-baseplate
+fuso rbp cluster && fuso plot rbp-clusters
+```
+
+Step-by-step instructions, expected numbers and known pitfalls are in the pipeline manual (Claude Doc "Fusobacterium prophage pipeline manual"). Filtering is set in YAML files under `config/scopes/`, not in code. `bash tests/regression.sh quick` checks that outputs are unchanged after code edits.
+
 ## Candidate phages
 
 <!-- TABLE:START -->
@@ -58,6 +84,18 @@ Full table: [`results/known/known_phages.tsv`](results/known/known_phages.tsv). 
 - **ICTV coverage is thin.** Only 3 of 21 complete genomes fall in a classified genus (*Latrobevirus*, which includes Fnu1). Two more have a distant hit but are not placed in any genus; 16 have no ICTV relative at all.
 - **Only one genome is clearly outside the Evo 2 training data overlap:** phiKSUM (`unseen`). Two are `seen` (Fnu1 and phiPaco).
 
+## Prophage catalogue
+
+Prophages were called with geNomad 1.13.0 on 1,375 *Fusobacterium* genomes from NCBI, then selected by scope (a YAML file that sets the taxa, quality filters and ID mode). Each prophage is annotated with Pharokka and Phold and grouped with skani (ANI >= 95%, aligned fraction >= 85%, single linkage), together with the known phages of at least 5 kb.
+
+| Scope | Genomes | Prophages | Groups | Note |
+|---|---:|---:|---:|---|
+| `nucleatum` | 135 | 86 | 84 | 15 groups hold two or more prophages; 52 groups are single prophages |
+| `repro_wide` | 393 | 375 | | reproduces the first wide run (includes one *F. paranimalis* genome) |
+| `repro_wide_split` | 393 | 379 | 223 | 4 calls that contain two phages were split into `a`/`b` parts; 68 groups have two or more members |
+
+These counts are of geNomad calls. A call is not proven to be a complete phage: CheckV completeness and a relaxed geNomad run have not been done, and the contig-end check for the largest group is still open. Per-scope tables (`prophages.tsv`, `annotation_summary.tsv`, `clusters.tsv`) are written to `results/scopes/<name>/`.
+
 ## Example annotated genome
 
 ![Fnu1 annotation](results/figures/MK554696.1_phold_map.png)
@@ -66,7 +104,7 @@ Full table: [`results/known/known_phages.tsv`](results/known/known_phages.tsv). 
 
 ## RBP candidates (exploratory)
 
-Receptor-binding protein (RBP) candidates were extracted from the Phold annotation (`scripts/extract_rbp_candidates.py`).
+Receptor-binding protein (RBP) candidates were extracted from the Phold annotation (`fuso rbp extract --min-aa 150 --anchor-baseplate`).
 The current files in `results/known/rbp_candidates.*` list 37 tier A proteins annotated as tail fibre / tail spike / similar, plus
 lower-confidence tiers (see [docs/rbp_notes.md](docs/rbp_notes.md); the tier C length floor of 150 aa is a heuristic).
 
@@ -85,21 +123,26 @@ A structure trial with ESMFold monomers and RBPseg did not give usable models fo
 | File | Content |
 |---|---|
 | `results/known/known_phages.tsv` | The table above, with taxMyPhage, BACPHLIP, IMG/VR and Phold columns merged |
+| `results/known/rbp/` | RBP candidates (tiers A, A2, B, C, S) and their mmseqs2 clusters |
+| `results/global/genomad/virus_summary.tsv`, `per_genome.tsv` | geNomad calls for all 1,375 genomes, per sequence and per genome |
+| `results/scopes/<name>/` | Per scope: selected prophages, annotation summary, CDS table, clusters, figures |
 
 ## Limitations
 
 - IMG/VR alignment detects roughly 90% identity or more, so `related` and `unseen` are conservative: more distant relatives may exist in the training data.
 - taxMyPhage compares only against ICTV-classified genomes. "No ICTV relative" reflects how few *Fusobacterium* phages are classified, not that a phage is novel in the literature. The database was downloaded on 2026-11-27 (taxMyPhage 0.3.7).
-- Near-identical genomes are counted separately in the table above; grouping them into independent units is the next step.
+- Near-identical genomes are counted separately in the candidate table above. The prophage catalogue groups similar sequences (ANI >= 95%), but the known-phage table has not been grouped the same way.
 - Three partial sequences are excluded from lifestyle and taxonomy interpretation.
 
 ## Reproducing
 
-Scripts are in `scripts/`. Large inputs and outputs (`db/`, `out/`, sequences) are not tracked. Sequences can be re-downloaded from GenBank with the accessions in `input/final_acc.txt`. To rebuild the table: `python scripts/make_readme_table.py`.
+Code is in `src/fusofoundry/` (command `fuso`); settings are in `config/`. Large inputs and outputs (`db/`, `data/`, `work/`, `results/scopes/*/prophages/`) are not tracked. Genomes and known phages are re-downloaded from NCBI with `fuso acquire genomes` and `fuso acquire phages` (the known-phage accessions are in `data/phages/accessions.txt`). To rebuild the table above: `fuso known table --readme README.md`.
+
+The IMG/VR alignment file (`data/phages/imgvr/imgvr_hits.paf`) cannot be regenerated: the command and database used to produce it were not recorded.
 
 ## Software
 
-Pharokka, Phold, BACPHLIP, taxMyPhage, minimap2, seqkit.
+geNomad, Pharokka, Phold, BACPHLIP, taxMyPhage, skani, mmseqs2, minimap2 (mappy), seqkit.
 
 ## License
 
