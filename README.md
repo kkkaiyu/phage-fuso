@@ -93,8 +93,9 @@ Prophages were called with geNomad 1.13.0 on 1,375 *Fusobacterium* genomes from 
 | `nucleatum` | 135 | 86 | 84 | 15 groups hold two or more prophages; 52 groups are single prophages |
 | `repro_wide` | 393 | 375 | | reproduces the first wide run (includes one *F. paranimalis* genome) |
 | `repro_wide_split` | 393 | 379 | 223 | 4 calls that contain two phages were split into `a`/`b` parts; 68 groups have two or more members |
+| `nucleatum_group` | 392 | 374 | 222 | *F. nucleatum*, *animalis*, *vincentii*, *polymorphum* (one assembly per strain); 231 genomes carry a prophage, 15 prophages touch a contig end; the overview draws 64 groups, 143 single-prophage groups are not drawn |
 
-These counts are of geNomad calls. A call is not proven to be a complete phage: CheckV completeness and a relaxed geNomad run have not been done, and the contig-end check for the largest group is still open. Per-scope tables (`prophages.tsv`, `annotation_summary.tsv`, `clusters.tsv`) are written to `results/scopes/<name>/`.
+Group counts include the known phages of at least 5 kb that fall in the same clustering run. These counts are of geNomad calls. A call is not proven to be a complete phage: CheckV completeness and a relaxed geNomad run have not been done, and the contig-end check for the largest group is still open. Per-scope tables (`prophages.tsv`, `annotation_summary.tsv`, `clusters.tsv`) are written to `results/scopes/<name>/`.
 
 ## Example annotated genome
 

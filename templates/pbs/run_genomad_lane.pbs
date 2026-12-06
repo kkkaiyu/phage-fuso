@@ -5,8 +5,8 @@
 #PBS -o /data1/Kai/phage-fuso/logs/
 
 # One "lane" = one PBS job that processes every NLANES-th batch FASTA, in order.
-# Submit with scripts/submit_genomad.sh, or by hand:
-#   qsub -v LANE=0,NLANES=4 scripts/run_genomad_lane.pbs
+# Submit with `fuso detect submit`, or by hand:
+#   qsub -v LANE=0,NLANES=4 templates/pbs/run_genomad_lane.pbs
 # Optional -v overrides: BATCH_DIR, OUT_DIR, SPLITS
 # Resumable: a batch whose virus summary already exists is skipped.
 # NCORES must match ppn above (PBS directives cannot use variables).
