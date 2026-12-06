@@ -1,0 +1,15 @@
+# Global settings shared by all scopes. CLI options override these values.
+# Per-scope filtering lives in config/scopes/<name>.yaml, not here.
+
+known_phages:
+  acc: data/phages/final_acc.txt        # accession list (input of `fuso acquire phages`)
+  exclude:                              # dropped from the list before download
+    - NC_055035.1                       # RefSeq copy of MK554696.1 (Fnu1); keeping both would count it twice
+
+rbp:
+  extract:
+    min_aa: 150                         # minimum protein length for Tier C
+    anchor_baseplate: true              # also anchor Tier C on baseplate genes
+  cluster:
+    id: 0.5                             # mmseqs2 min sequence identity
+    cov: 0.8                            # mmseqs2 min coverage

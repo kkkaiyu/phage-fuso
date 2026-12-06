@@ -1,0 +1,11 @@
+step	n
+genomes in table	1375
+1 species / organism match	144
+2 explicit exclusions	144
+3 quality filters	144
+4 one assembly per strain	135
+5 geNomad calls in the selected genomes	291
+6 provirus only	94
+7 virus score	94
+8 hallmarks	86
+9 length	86

@@ -1,0 +1,25 @@
+# Scope: the F. nucleatum group (nucleatum, animalis, vincentii, polymorphum), the set used so far.
+# To reproduce the first run exactly (375 prophages before splitting): keep paranimalis (add it to
+# include_species) and set id_mode: filtered.
+scope:
+  name: repro_wide
+  description: F. nucleatum, animalis, vincentii, polymorphum
+
+genomes:
+  table: data/genomes/genome_table.tsv
+  fna_dir: data/genomes/fna
+  include_species:
+    - Fusobacterium nucleatum
+    - Fusobacterium animalis
+    - Fusobacterium vincentii
+    - Fusobacterium polymorphum
+    - Fusobacterium paranimalis
+  collapse_strains: true
+
+prophages:
+  virus_summary: results/global/genomad/virus_summary.tsv
+  per_genome: results/global/genomad/per_genome.tsv
+  provirus_only: true
+  min_virus_score: 0.8
+  min_hallmarks: 1
+  id_mode: filtered

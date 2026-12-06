@@ -15,7 +15,7 @@ No model-based design or generation has been run yet.
 | C | Unknown-function / hypothetical CDS within a window (default 3 genes) of a tier A/A2 anchor |
 | S | Baseplate-type proteins, kept for context; not written to the FASTA |
 
-Counts for the current files in `results/rbp_candidates.*`
+Counts for the current files in `results/known/rbp_candidates.*`
 (run with `--min_aa 150 --anchor_baseplate`): A 37, A2 5, B 50, C 27, S 40.
 Without the length floor, tier C is 96.
 
@@ -29,9 +29,9 @@ PV175345.1 has no tier A protein, so it relies on weak leads (CDS_0010, CDS_0051
 ## 2. Sequence clusters of tier A proteins
 
 `scripts/cluster_rbp_tierA.sh` runs `mmseqs easy-cluster` (50% identity, 80% coverage; exploratory thresholds) and draws
-`results/figures/rbp_cluster_heatmap.png` (genome x cluster) and `results/figures/rbp_cluster_arrays.png`
-(tier A genes along each genome). Membership is in `results/rbp_cluster_table.tsv`; one representative per cluster is in
-`results/rbp_tierA_cluster_reps.faa`.
+`results/known/rbp/rbp_cluster_heatmap.png` (genome x cluster) and `results/known/rbp/rbp_cluster_arrays.png`
+(tier A genes along each genome). Membership is in `results/known/rbp/rbp_cluster_table.tsv`; one representative per cluster is in
+`results/known/rbp/rbp_tierA_cluster_reps.faa`.
 
 Result: 37 tier A proteins fall into 20 clusters (10 with 2-5 members, 10 singletons).
 
@@ -75,7 +75,7 @@ Not started.
 
 ## 4. Open items
 
-- Decide the official parameters for `results/rbp_candidates.*` (strict vs relaxed) and label the files accordingly.
+- Decide the official parameters for `results/known/rbp_candidates.*` (strict vs relaxed) and label the files accordingly.
 - PV175345.1 homology check against the cluster representatives.
 - Optional: re-cluster at 30% identity / 50% coverage; include A2, B and C proteins in the clustering.
 - Add independent evidence for tier C (RBP predictors such as PhageRBPdetection, SeekRBP or PhANNs; structure;

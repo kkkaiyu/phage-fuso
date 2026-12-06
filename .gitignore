@@ -10,3 +10,15 @@ input/*.fa
 logs/
 run_phold.[eo]*
 input/split/
+input/fuso_genomes/
+__pycache__/
+*.pyc
+src/*.egg-info/
+work/
+logs/
+data/
+*.tgz
+results/scopes/*/prophages/
+results/scopes/*/prophages.fna
+results/scopes/repro_*/
+_to_delete/

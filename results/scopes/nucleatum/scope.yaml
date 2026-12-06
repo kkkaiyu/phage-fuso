@@ -1,0 +1,31 @@
+# Scope: Fusobacterium nucleatum only (species level; subspecies such as subsp. nucleatum are included
+# because the `species` column keeps the first two words of the NCBI organism name).
+# Preview first:   python scripts/select_scope.py --config config/scopes/nucleatum.yaml --dry-run
+scope:
+  name: nucleatum
+  description: F. nucleatum (all subspecies named as nucleatum), one assembly per strain
+
+genomes:
+  table: data/genomes/genome_table.tsv
+  fna_dir: data/genomes/fna
+  include_species:
+    - Fusobacterium nucleatum
+  exclude_species: []
+  exclude_accessions: []
+  # Optional quality filters (all off by default; nothing in the earlier runs filtered on quality):
+  # assembly_levels: [Complete Genome, Chromosome, Scaffold]
+  # min_checkm_completeness: 90
+  # max_checkm_contamination: 5
+  # checkm_missing: keep        # keep | drop genomes that have no CheckM value
+  # drop_size_outlier: true     # genome outside 1-4 Mb (flag from summarize_fuso_metadata.py)
+  collapse_strains: true
+
+prophages:
+  virus_summary: results/global/genomad/virus_summary.tsv
+  per_genome: results/global/genomad/per_genome.tsv
+  provirus_only: true           # whole-contig virus calls are not prophages
+  min_virus_score: 0.8          # geNomad conservative preset
+  min_hallmarks: 1
+  # min_length: 15000
+  # drop_touching_contig_end: true
+  id_mode: stable

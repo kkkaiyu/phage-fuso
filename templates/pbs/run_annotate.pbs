@@ -1,0 +1,90 @@
+#!/bin/bash
+#PBS -l nodes=gpu:ppn=8
+#PBS -N annotate
+#PBS -j oe
+#PBS -o /data1/Kai/phage-fuso/logs/annotate.log
+# Pharokka -> Phold on every FASTA in FA_DIR (one sequence per file, <id>.<ext>).
+# Launch through `fuso annotate submit`, which sets the variables below with qsub -v.
+# Pharokka and Phold live in different conda envs, so each step activates its own.
+# Resumable: finished sequences are skipped. Do NOT change NLANES while lanes run.
+#
+# Variables: FA_DIR OUT PATTERN(*.fna) STRIP(prefix removed from the id) LANE NLANES
+#            CUDA_DEV(2) ONLY(single id) ENV_PHAROKKA ENV_PHOLD
+
+NCORES=8
+PROJECT="/data1/Kai/phage-fuso"
+NLANES="${NLANES:-1}"
+LANE="${LANE:-0}"
+CUDA_DEV="${CUDA_DEV:-2}"
+ENV_PHAROKKA="${ENV_PHAROKKA:-phage-annot}"
+ENV_PHOLD="${ENV_PHOLD:-phage-annot2}"
+PATTERN="${PATTERN:-*.fna}"
+STRIP="${STRIP:-}"
+ONLY="${ONLY:-}"
+: "${FA_DIR:?FA_DIR is required}"
+: "${OUT:?OUT is required}"
+EXT="${PATTERN##*.}"
+
+export OMP_NUM_THREADS=${NCORES}
+export MKL_NUM_THREADS=${NCORES}
+export OPENBLAS_NUM_THREADS=${NCORES}
+export NUMEXPR_NUM_THREADS=${NCORES}
+export CUDA_DEVICE_ORDER=PCI_BUS_ID
+export CUDA_VISIBLE_DEVICES="${CUDA_DEV}"
+export TMPDIR=/data1/Kai/tmp
+
+eval "$(/opt/anaconda3/bin/conda shell.bash hook)"
+cd "${PROJECT}"
+
+echo "start: $(date)"; hostname; echo "lane ${LANE} of ${NLANES}  fa_dir=${FA_DIR}  out=${OUT}"
+mkdir -p "${OUT}/pharokka" "${OUT}/phold" logs
+
+shopt -s nullglob
+files=(${FA_DIR}/${PATTERN})
+if [ ${#files[@]} -eq 0 ]; then echo "ERROR: no ${PATTERN} in ${FA_DIR}"; exit 1; fi
+
+# id of file idx: basename without extension, minus STRIP prefix
+get_id() { local b; b=$(basename "$1"); b="${b%.${EXT}}"; echo "${b#${STRIP}}"; }
+
+n_fail=0
+
+# ---- step 1: pharokka ----
+conda activate "${ENV_PHAROKKA}"
+command -v pharokka >/dev/null || { echo "ERROR: pharokka not found in ${ENV_PHAROKKA}"; exit 1; }
+pharokka --version
+for idx in "${!files[@]}"; do
+  [ $((idx % NLANES)) -eq ${LANE} ] || continue
+  fa="${files[$idx]}"; id=$(get_id "$fa")
+  [ -z "${ONLY}" ] || [ "${id}" = "${ONLY}" ] || continue
+  if [ -s "${OUT}/pharokka/${id}/${id}.gbk" ]; then echo "skip pharokka ${id}"; continue; fi
+  echo "pharokka ${id}: $(date)"
+  pharokka run -i "$fa" -o "${OUT}/pharokka/${id}" -d db/pharokka_db -t ${NCORES} -p "${id}" --locustag "${id}" -f \
+    > "${OUT}/pharokka/${id}.log" 2>&1 || { echo "FAILED pharokka ${id}"; n_fail=$((n_fail+1)); }
+done
+conda deactivate
+
+# ---- step 2: phold ----
+conda activate "${ENV_PHOLD}"
+command -v phold >/dev/null || { echo "ERROR: phold not found in ${ENV_PHOLD}"; exit 1; }
+phold --version
+python -c "import torch; print('cuda:', torch.cuda.is_available())"
+for idx in "${!files[@]}"; do
+  [ $((idx % NLANES)) -eq ${LANE} ] || continue
+  fa="${files[$idx]}"; id=$(get_id "$fa")
+  [ -z "${ONLY}" ] || [ "${id}" = "${ONLY}" ] || continue
+  gbk="${OUT}/pharokka/${id}/${id}.gbk"
+  [ -s "${gbk}" ] || { echo "no gbk: ${id}"; continue; }
+  if [ -e "${OUT}/phold/${id}.done" ]; then echo "skip phold ${id}"; continue; fi
+  echo "phold ${id}: $(date)"
+  if phold run -i "${gbk}" -o "${OUT}/phold/${id}" -d db/phold_db -t ${NCORES} -f \
+       > "${OUT}/phold/${id}.log" 2>&1; then
+    touch "${OUT}/phold/${id}.done"
+  else
+    echo "FAILED phold ${id}"; n_fail=$((n_fail+1))
+  fi
+done
+conda deactivate
+
+echo "finished: $(date), failed=${n_fail}"
+[ "${n_fail}" -gt 0 ] && exit 1
+exit 0
