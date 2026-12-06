@@ -21,3 +21,4 @@ data/
 results/scopes/*/prophages/
 results/scopes/*/prophages.fna
 results/scopes/repro_*/
+_to_delete/
