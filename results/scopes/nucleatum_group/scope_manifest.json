@@ -1,0 +1,111 @@
+{
+  "scope": "nucleatum_group",
+  "created": "2026-12-05T17:15:10",
+  "command": "fuso scope select --config config/scopes/nucleatum_group.yaml --force",
+  "python": "3.11.16",
+  "pandas": "2.3.3",
+  "config_resolved": {
+    "scope": {
+      "name": "nucleatum_group",
+      "description": "F. nucleatum, animalis, vincentii, polymorphum"
+    },
+    "genomes": {
+      "table": "data/genomes/genome_table.tsv",
+      "fna_dir": "data/genomes/fna",
+      "include_all": false,
+      "include_species": [
+        "Fusobacterium nucleatum",
+        "Fusobacterium animalis",
+        "Fusobacterium vincentii",
+        "Fusobacterium polymorphum"
+      ],
+      "include_organism_regex": null,
+      "exclude_species": [],
+      "exclude_organism_regex": null,
+      "include_accessions": [],
+      "exclude_accessions": [],
+      "assembly_levels": null,
+      "min_checkm_completeness": null,
+      "max_checkm_contamination": null,
+      "checkm_missing": "keep",
+      "min_total_len": null,
+      "max_total_len": null,
+      "drop_size_outlier": false,
+      "max_contigs": null,
+      "collapse_strains": true
+    },
+    "prophages": {
+      "virus_summary": "results/global/genomad/virus_summary.tsv",
+      "per_genome": "results/global/genomad/per_genome.tsv",
+      "provirus_only": true,
+      "min_virus_score": 0.8,
+      "min_hallmarks": 1,
+      "min_length": null,
+      "max_length": null,
+      "drop_touching_contig_end": false,
+      "id_mode": "filtered"
+    },
+    "output": {
+      "dir": "results/scopes/nucleatum_group"
+    }
+  },
+  "inputs": {
+    "genome_table": {
+      "path": "data/genomes/genome_table.tsv",
+      "bytes": 248628,
+      "sha256": "8d4354de853ea709e53b02435b4adf13826a08e5dc70849be55ff60143ca9969"
+    },
+    "virus_summary": {
+      "path": "results/global/genomad/virus_summary.tsv",
+      "bytes": 1343261,
+      "sha256": "aed30347c01edd9cb85a297a43c2be3da0d167b45bd7e30ff7794006cb9bb95a"
+    }
+  },
+  "counts": {
+    "genomes": 392,
+    "genomes_with_prophage": 231,
+    "prophages": 374
+  },
+  "funnel": [
+    [
+      "genomes in table",
+      1375
+    ],
+    [
+      "1 species / organism match",
+      406
+    ],
+    [
+      "2 explicit exclusions",
+      406
+    ],
+    [
+      "3 quality filters",
+      406
+    ],
+    [
+      "4 one assembly per strain",
+      392
+    ],
+    [
+      "5 geNomad calls in the selected genomes",
+      767
+    ],
+    [
+      "6 provirus only",
+      405
+    ],
+    [
+      "7 virus score",
+      405
+    ],
+    [
+      "8 hallmarks",
+      374
+    ],
+    [
+      "9 length",
+      374
+    ]
+  ]
+}

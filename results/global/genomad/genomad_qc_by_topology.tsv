@@ -1,0 +1,5 @@
+topology	n	median_score	median_length	median_hallmarks	pct_no_hallmark	pct_score_ge_0_8
+Provirus	1649	0.951	37465.0	10.0	8.551	98.848
+No terminal repeats	3481	0.928	5305.0	1.0	39.529	79.144
+DTR	11	0.973	39350.0	8.0	9.091	100.0
+Other	5	0.94	11061.0	4.0	20.0	100.0

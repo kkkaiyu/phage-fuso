@@ -1,0 +1,397 @@
+id	source	taxon	strain	isolate	accession	assembly_level	length	structural_core	touches_contig_end	cluster	is_rep
+GCA_000158275.2_pp2	prophage	Fusobacterium animalis	7_1	7_1	GCA_000158275.2	Complete Genome	43298	True	False	C001	True
+GCA_037893335.1_pp2	prophage	Fusobacterium animalis	SB020	SB020	GCA_037893335.1	Complete Genome	43215	True	False	C001	False
+GCA_045159985.1_pp2	prophage	Fusobacterium animalis	SB050	SB050	GCA_045159985.1	Complete Genome	43055	True	False	C001	False
+GCA_037906355.1_pp1	prophage	Fusobacterium animalis	SB008	SB008	GCA_037906355.1	Complete Genome	43053	True	False	C001	False
+GCA_037951365.1_pp1	prophage	Fusobacterium nucleatum	KCOM2995	KCOM2995	GCA_037951365.1	Complete Genome	42950	True	False	C001	False
+GCA_045159945.1_pp1	prophage	Fusobacterium animalis	SB043	SB043	GCA_045159945.1	Complete Genome	42824	True	False	C001	False
+GCA_037889095.1_pp2	prophage	Fusobacterium nucleatum	SB032	SB032	GCA_037889095.1	Complete Genome	41642	True	False	C001	False
+GCA_019552125.1_pp1	prophage	Fusobacterium animalis	THCT5A4	THCT5A4	GCA_019552125.1	Complete Genome	40545	True	False	C001	False
+GCA_037897415.1_pp1	prophage	Fusobacterium animalis	SB034	SB034	GCA_037897415.1	Complete Genome	40463	True	False	C001	False
+GCA_037907055.1_pp1	prophage	Fusobacterium animalis	SB062	SB062	GCA_037907055.1	Complete Genome	40184	True	False	C001	False
+GCA_037908355.1_pp1	prophage	Fusobacterium animalis	SB061	SB061	GCA_037908355.1	Complete Genome	40184	True	False	C001	False
+GCA_056823505.1_pp3	prophage	Fusobacterium polymorphum	N18B9	N18B9	GCA_056823505.1	Complete Genome	39853	True	False	C001	False
+GCA_045159995.1_pp2	prophage	Fusobacterium polymorphum	SB051	SB051	GCA_045159995.1	Complete Genome	39184	True	False	C001	False
+GCA_000242975.1_pp1	prophage	Fusobacterium animalis	OT 420	OT 420	GCA_000242975.1	Scaffold	43070	True	False	C001	False
+GCA_000218655.1_pp2	prophage	Fusobacterium animalis	11_3_2	11_3_2	GCA_000218655.1	Scaffold	42940	True	False	C001	False
+GCA_000158255.2_pp1	prophage	Fusobacterium vincentii	4_1_13	4_1_13	GCA_000158255.2	Scaffold	39109	True	False	C001	False
+GCA_041027495.1_pp1	prophage	Fusobacterium nucleatum	2-A-13	2-A-13	GCA_041027495.1	Contig	44304	True	False	C001	False
+GCA_037031625.1_pp1	prophage	Fusobacterium polymorphum	185Bd	185Bd	GCA_037031625.1	Contig	43702	True	False	C001	False
+GCA_037031685.1_pp1	prophage	Fusobacterium polymorphum	185A1d	185A1d	GCA_037031685.1	Contig	43702	True	False	C001	False
+GCA_037032565.1_pp1	prophage	Fusobacterium polymorphum	60A2	60A2	GCA_037032565.1	Contig	43212	True	False	C001	False
+GCA_000273605.1_pp1	prophage	Fusobacterium animalis	F0419	F0419	GCA_000273605.1	Contig	43070	True	False	C001	False
+GCA_037031325.1_pp1	prophage	Fusobacterium polymorphum	C73Pd	C73Pd	GCA_037031325.1	Contig	40547	True	False	C001	False
+GCA_037032425.1_pp1	prophage	Fusobacterium polymorphum	41A	41A	GCA_037032425.1	Contig	40519	True	False	C001	False
+GCA_041520925.1_pp1	prophage	Fusobacterium animalis	Fn57kaz	Fn57kaz	GCA_041520925.1	Contig	40359	True	False	C001	False
+GCA_037031365.1_pp2	prophage	Fusobacterium polymorphum	C65Bd	C65Bd	GCA_037031365.1	Contig	39208	True	False	C001	False
+GCA_037031425.1_pp1	prophage	Fusobacterium polymorphum	C54P	C54P	GCA_037031425.1	Contig	36497	True	False	C001	False
+KR131710.1	known phage	known phage					39921	True	False	C001	False
+GCA_037904225.1_pp1	prophage	Fusobacterium nucleatum	SB019	SB019	GCA_037904225.1	Complete Genome	42733	True	False	C002	True
+GCA_056312465.1_pp1	prophage	Fusobacterium animalis	21_1A	21_1A	GCA_056312465.1	Complete Genome	41131	True	False	C002	False
+GCA_037911905.1_pp1	prophage	Fusobacterium animalis	KCOM3127	KCOM3127	GCA_037911905.1	Complete Genome	40810	True	False	C002	False
+GCA_056819735.1_pp1	prophage	Fusobacterium animalis	CJ003	CJ003	GCA_056819735.1	Complete Genome	40450	True	False	C002	False
+GCA_037911875.1_pp1	prophage	Fusobacterium animalis	KCOM3645	KCOM3645	GCA_037911875.1	Complete Genome	40239	True	False	C002	False
+GCA_037889175.1_pp1	prophage	Fusobacterium nucleatum	KCOM3321	KCOM3321	GCA_037889175.1	Complete Genome	40235	True	False	C002	False
+GCA_037905245.1_pp1	prophage	Fusobacterium animalis	KCOM1280	KCOM1280	GCA_037905245.1	Complete Genome	40145	True	False	C002	False
+GCA_059078235.1_pp1	prophage	Fusobacterium animalis	CG01	CG01	GCA_059078235.1	Complete Genome	39975	True	False	C002	False
+GCA_037897485.1_pp1	prophage	Fusobacterium animalis	SB029	SB029	GCA_037897485.1	Complete Genome	38619	True	False	C002	False
+GCA_000158535.2_pp1	prophage	Fusobacterium animalis	D11	D11	GCA_000158535.2	Scaffold	40436	True	False	C002	False
+GCA_060495165.1_pp1	prophage	Fusobacterium animalis		SAMN38604779	GCA_060495165.1	Scaffold	40286	True	False	C002	False
+GCA_002591555.1_pp2	prophage	Fusobacterium polymorphum	KCOM 1002 (=ChDC F175)	KCOM 1002 (=ChDC F175)	GCA_002591555.1	Scaffold	39719	True	False	C002	False
+GCA_037032545.1_pp1	prophage	Fusobacterium polymorphum	45A1	45A1	GCA_037032545.1	Contig	42048	True	False	C002	False
+GCA_002573475.1_pp2	prophage	Fusobacterium animalis	KCOM 1280 (= ChDC F318)	KCOM 1280 (= ChDC F318)	GCA_002573475.1	Contig	40145	True	False	C002	False
+GCA_000158275.2_pp1	prophage	Fusobacterium animalis	7_1	7_1	GCA_000158275.2	Complete Genome	35645	True	False	C003	True
+GCA_036323115.1_pp1	prophage	Fusobacterium nucleatum	C-A3	C-A3	GCA_036323115.1	Complete Genome	35645	True	False	C003	False
+GCA_036323215.1_pp1	prophage	Fusobacterium nucleatum	S-A3	S-A3	GCA_036323215.1	Complete Genome	35645	True	False	C003	False
+GCA_037904725.1_pp1	prophage	Fusobacterium animalis	KCOM2763	KCOM2763	GCA_037904725.1	Complete Genome	35645	True	False	C003	False
+GCA_037911975.1_pp1	prophage	Fusobacterium animalis	KCOM2538	KCOM2538	GCA_037911975.1	Complete Genome	35645	True	False	C003	False
+GCA_048310405.1_pp1	prophage	Fusobacterium animalis	CTI-1	CTI-1	GCA_048310405.1	Complete Genome	35645	True	False	C003	False
+GCA_056818395.1_pp2	prophage	Fusobacterium animalis	CJ007	CJ007	GCA_056818395.1	Complete Genome	35645	True	False	C003	False
+GCA_037888995.1_pp3	prophage	Fusobacterium animalis	SB012	SB012	GCA_037888995.1	Complete Genome	35644	True	False	C003	False
+GCA_037911955.1_pp3	prophage	Fusobacterium animalis	KCOM2765	KCOM2765	GCA_037911955.1	Complete Genome	35643	True	False	C003	False
+GCA_001296145.1_pp2	prophage	Fusobacterium animalis	KCOM 1325	KCOM 1325	GCA_001296145.1	Complete Genome	35631	True	False	C003	False
+GCA_037912025.1_pp2	prophage	Fusobacterium animalis	KCOM1325	KCOM1325	GCA_037912025.1	Complete Genome	35631	True	False	C003	False
+GCA_000455985.1_pp3	prophage	Fusobacterium animalis	ChDC F324	ChDC F324	GCA_000455985.1	Contig	31558	True	False	C003	False
+GCA_037911905.1_pp2	prophage	Fusobacterium animalis	KCOM3127	KCOM3127	GCA_037911905.1	Complete Genome	38989	True	False	C004	True
+GCA_037893335.1_pp1	prophage	Fusobacterium animalis	SB020	SB020	GCA_037893335.1	Complete Genome	37521	True	False	C004	False
+GCA_045159905.1_pp1	prophage	Fusobacterium animalis	SB033	SB033	GCA_045159905.1	Complete Genome	37163	True	False	C004	False
+GCA_045159955.1_pp1	prophage	Fusobacterium animalis	SB045	SB045	GCA_045159955.1	Complete Genome	36075	True	False	C004	False
+GCA_056821585.1_pp1	prophage	Fusobacterium nucleatum	N7B5	N7B5	GCA_056821585.1	Complete Genome	35801	True	False	C004	False
+GCA_037889065.1_pp1	prophage	Fusobacterium nucleatum	SB048	SB048	GCA_037889065.1	Complete Genome	35429	True	False	C004	False
+GCA_037954885.1_pp1	prophage	Fusobacterium nucleatum	KCOM3674	KCOM3674	GCA_037954885.1	Complete Genome	34325	True	False	C004	False
+GCA_000218655.1_pp4	prophage	Fusobacterium animalis	11_3_2	11_3_2	GCA_000218655.1	Scaffold	34977	True	False	C004	False
+GCA_037032565.1_pp2	prophage	Fusobacterium polymorphum	60A2	60A2	GCA_037032565.1	Contig	41016	True	False	C004	False
+GCA_037032425.1_pp2	prophage	Fusobacterium polymorphum	41A	41A	GCA_037032425.1	Contig	35563	True	False	C004	False
+GCA_037032485.1_pp2	prophage	Fusobacterium polymorphum	41B2	41B2	GCA_037032485.1	Contig	35562	True	False	C004	False
+GCA_057631585.1_pp1	prophage	Fusobacterium polymorphum		SAMN56386073	GCA_057631585.1	Contig	34368	True	False	C005	True
+GCA_057631605.1_pp1	prophage	Fusobacterium polymorphum		SAMN56386072	GCA_057631605.1	Contig	34368	True	False	C005	False
+GCA_057631665.1_pp1	prophage	Fusobacterium polymorphum		SAMN56386071	GCA_057631665.1	Contig	34368	True	False	C005	False
+GCA_057632525.1_pp1	prophage	Fusobacterium polymorphum		SAMN56386025	GCA_057632525.1	Contig	34368	True	False	C005	False
+GCA_982727495.1_pp1	prophage	Fusobacterium polymorphum		SAMEA122248453	GCA_982727495.1	Contig	34368	True	False	C005	False
+GCA_982727525.1_pp1	prophage	Fusobacterium polymorphum		SAMEA122248455	GCA_982727525.1	Contig	34368	True	False	C005	False
+GCA_982758925.1_pp1	prophage	Fusobacterium polymorphum		SAMEA122248454	GCA_982758925.1	Contig	34368	True	False	C005	False
+GCA_982759025.1_pp1	prophage	Fusobacterium polymorphum		SAMEA122248412	GCA_982759025.1	Contig	34368	True	False	C005	False
+GCA_035321705.1_pp1	prophage	Fusobacterium polymorphum	149A	149A	GCA_035321705.1	Complete Genome	41836	True	False	C006	True
+GCA_061057875.1_pp1	prophage	Fusobacterium animalis		SAMN60704114	GCA_061057875.1	Contig	45789	True	False	C006	False
+GCA_037031425.1_pp2	prophage	Fusobacterium polymorphum	C54P	C54P	GCA_037031425.1	Contig	41836	True	False	C006	False
+GCA_037031485.1_pp1	prophage	Fusobacterium polymorphum	C54B	C54B	GCA_037031485.1	Contig	41836	True	False	C006	False
+GCA_037031525.1_pp1	prophage	Fusobacterium polymorphum	C44Ad	C44Ad	GCA_037031525.1	Contig	41836	True	False	C006	False
+GCA_037032275.1_pp1	prophage	Fusobacterium polymorphum	164A1	164A1	GCA_037032275.1	Contig	41836	True	False	C006	False
+GCA_037032325.1_pp1	prophage	Fusobacterium polymorphum	149B	149B	GCA_037032325.1	Contig	41836	True	False	C006	False
+GCA_037912015.1_pp2	prophage	Fusobacterium polymorphum	KCOM1330	KCOM1330	GCA_037912015.1	Complete Genome	47680	True	False	C007	True
+GCA_037893695.1_pp2	prophage	Fusobacterium polymorphum	SB009	SB009	GCA_037893695.1	Complete Genome	45406	True	False	C007	False
+GCA_056822985.1_pp2	prophage	Fusobacterium animalis	N4A24	N4A24	GCA_056822985.1	Complete Genome	45288	True	False	C007	False
+GCA_037889065.1_pp2	prophage	Fusobacterium nucleatum	SB048	SB048	GCA_037889065.1	Complete Genome	44255	True	False	C007	False
+GCA_037031525.1_pp2	prophage	Fusobacterium polymorphum	C44Ad	C44Ad	GCA_037031525.1	Contig	45452	True	False	C007	False
+GCA_037031705.1_pp4	prophage	Fusobacterium polymorphum	179B	179B	GCA_037031705.1	Contig	39097	True	False	C007	False
+GCA_057631625.1_pp1	prophage	Fusobacterium animalis		SAMN56386069	GCA_057631625.1	Contig	33555	True	False	C008	True
+GCA_057631645.1_pp1	prophage	Fusobacterium animalis		SAMN56386070	GCA_057631645.1	Contig	33555	True	False	C008	False
+GCA_057645435.1_pp1	prophage	Fusobacterium animalis		SAMN56385727	GCA_057645435.1	Contig	33555	True	False	C008	False
+GCA_982728055.1_pp1	prophage	Fusobacterium animalis		SAMEA122248452	GCA_982728055.1	Contig	33555	True	False	C008	False
+GCA_982728135.1_pp1	prophage	Fusobacterium animalis		SAMEA122248451	GCA_982728135.1	Contig	33555	True	False	C008	False
+GCA_982756325.1_pp1	prophage	Fusobacterium animalis		SAMEA122248171	GCA_982756325.1	Contig	33555	True	False	C008	False
+GCA_037893335.1_pp3	prophage	Fusobacterium animalis	SB020	SB020	GCA_037893335.1	Complete Genome	42041	True	False	C009	True
+GCA_037888995.1_pp4	prophage	Fusobacterium animalis	SB012	SB012	GCA_037888995.1	Complete Genome	41907	True	False	C009	False
+GCA_000158275.2_pp3	prophage	Fusobacterium animalis	7_1	7_1	GCA_000158275.2	Complete Genome	41873	True	False	C009	False
+GCA_056818395.1_pp1	prophage	Fusobacterium animalis	CJ007	CJ007	GCA_056818395.1	Complete Genome	40233	True	False	C009	False
+KR131711.1	known phage	known phage					38801	True	False	C009	False
+GCA_037031865.1_pp1	prophage	Fusobacterium polymorphum	43C2	43C2	GCA_037031865.1	Contig	14370	False	False	C010	True
+GCA_037031905.1_pp1	prophage	Fusobacterium polymorphum	43A2	43A2	GCA_037031905.1	Contig	14370	False	False	C010	False
+GCA_037031945.1_pp1	prophage	Fusobacterium polymorphum	43B1	43B1	GCA_037031945.1	Contig	14370	False	False	C010	False
+GCA_037032525.1_pp1	prophage	Fusobacterium polymorphum	43A1	43A1	GCA_037032525.1	Contig	14370	False	False	C010	False
+GCA_037031865.1_pp2	prophage	Fusobacterium polymorphum	43C2	43C2	GCA_037031865.1	Contig	21103	True	False	C011	True
+GCA_037031905.1_pp2	prophage	Fusobacterium polymorphum	43A2	43A2	GCA_037031905.1	Contig	21103	True	False	C011	False
+GCA_037031945.1_pp2	prophage	Fusobacterium polymorphum	43B1	43B1	GCA_037031945.1	Contig	21103	True	False	C011	False
+GCA_037032525.1_pp2	prophage	Fusobacterium polymorphum	43A1	43A1	GCA_037032525.1	Contig	21103	True	False	C011	False
+GCA_037889045.1_pp1	prophage	Fusobacterium animalis	SB001	SB001	GCA_037889045.1	Complete Genome	49116	True	False	C012	True
+GCA_050219895.1_pp1	prophage	Fusobacterium animalis	SB002	SB002	GCA_050219895.1	Complete Genome	49116	True	False	C012	False
+GCA_002762005.1_pp1	prophage	Fusobacterium animalis	P2_CP	P2_CP	GCA_002762005.1	Contig	43907	True	False	C012	False
+GCA_002762015.1_pp1	prophage	Fusobacterium animalis	P2_LM	P2_LM	GCA_002762015.1	Contig	43907	True	False	C012	False
+GCA_037952305.1_pp1	prophage	Fusobacterium nucleatum	KCOM2939	KCOM2939	GCA_037952305.1	Complete Genome	47454	True	False	C013	True
+GCA_037889285.1_pp4	prophage	Fusobacterium nucleatum	KCOM1276	KCOM1276	GCA_037889285.1	Complete Genome	46989	True	False	C013	False
+GCA_037889175.1_pp2	prophage	Fusobacterium nucleatum	KCOM3321	KCOM3321	GCA_037889175.1	Complete Genome	45839	True	False	C013	False
+GCA_001510735.1_pp4	prophage	Fusobacterium nucleatum subsp. nucleatum	ChDC F311	ChDC F311	GCA_001510735.1	Scaffold	46989	True	False	C013	False
+GCA_045159995.1_pp1	prophage	Fusobacterium polymorphum	SB051	SB051	GCA_045159995.1	Complete Genome	46417	True	False	C014	True
+GCA_037889285.1_pp1	prophage	Fusobacterium nucleatum	KCOM1276	KCOM1276	GCA_037889285.1	Complete Genome	45744	True	False	C014	False
+GCA_001296185.1_pp1	prophage	Fusobacterium nucleatum subsp. nucleatum	KCOM 1250	KCOM 1250	GCA_001296185.1	Complete Genome	45406	True	False	C014	False
+GCA_001510735.1_pp1	prophage	Fusobacterium nucleatum subsp. nucleatum	ChDC F311	ChDC F311	GCA_001510735.1	Scaffold	45744	True	False	C014	False
+GCA_050920725.1_pp1	prophage	Fusobacterium polymorphum	ATCC 10953	ATCC 10953	GCA_050920725.1	Complete Genome	38531	True	False	C015	True
+GCA_001457555.1_pp1	prophage	Fusobacterium polymorphum	NCTC10562	NCTC10562	GCA_001457555.1	Complete Genome	38530	True	False	C015	False
+GCA_024220095.1_pp1	prophage	Fusobacterium polymorphum	SSMR1	SSMR1	GCA_024220095.1	Complete Genome	38530	True	False	C015	False
+GCA_035320945.1_pp1	prophage	Fusobacterium polymorphum	NCTC 10562	NCTC 10562	GCA_035320945.1	Complete Genome	38530	True	False	C015	False
+GCA_057631785.1_pp1	prophage	Fusobacterium animalis		SAMN56386062	GCA_057631785.1	Contig	27207	True	False	C016	True
+GCA_057631805.1_pp1	prophage	Fusobacterium animalis		SAMN56386061	GCA_057631805.1	Contig	27207	True	False	C016	False
+GCA_982726885.1_pp1	prophage	Fusobacterium animalis		SAMEA122248443	GCA_982726885.1	Contig	27207	True	False	C016	False
+GCA_982727505.1_pp1	prophage	Fusobacterium animalis		SAMEA122248444	GCA_982727505.1	Contig	27207	True	False	C016	False
+GCA_037031825.1_pp1	prophage	Fusobacterium polymorphum	141C	141C	GCA_037031825.1	Contig	30918	True	False	C017	True
+GCA_037031885.1_pp1	prophage	Fusobacterium polymorphum	141B	141B	GCA_037031885.1	Contig	30918	True	False	C017	False
+GCA_037032445.1_pp2	prophage	Fusobacterium polymorphum	141A	141A	GCA_037032445.1	Contig	30900	True	False	C017	False
+GCA_037031825.1_pp2	prophage	Fusobacterium polymorphum	141C	141C	GCA_037031825.1	Contig	15756	False	True	C018	True
+GCA_037031885.1_pp2	prophage	Fusobacterium polymorphum	141B	141B	GCA_037031885.1	Contig	15756	False	True	C018	False
+GCA_037032445.1_pp1	prophage	Fusobacterium polymorphum	141A	141A	GCA_037032445.1	Contig	15756	False	True	C018	False
+GCA_056822855.1_pp1	prophage	Fusobacterium polymorphum	N5A29	N5A29	GCA_056822855.1	Complete Genome	46021	True	False	C019	True
+GCA_037889285.1_pp3	prophage	Fusobacterium nucleatum	KCOM1276	KCOM1276	GCA_037889285.1	Complete Genome	45427	True	False	C019	False
+GCA_001510735.1_pp3	prophage	Fusobacterium nucleatum subsp. nucleatum	ChDC F311	ChDC F311	GCA_001510735.1	Scaffold	45427	True	False	C019	False
+GCA_037904605.1_pp2	prophage	Fusobacterium polymorphum	KCOM3036	KCOM3036	GCA_037904605.1	Complete Genome	35147	True	False	C020	True
+GCA_037889285.1_pp2	prophage	Fusobacterium nucleatum	KCOM1276	KCOM1276	GCA_037889285.1	Complete Genome	32235	True	False	C020	False
+GCA_001510735.1_pp2	prophage	Fusobacterium nucleatum subsp. nucleatum	ChDC F311	ChDC F311	GCA_001510735.1	Scaffold	32235	True	False	C020	False
+GCA_037904605.1_pp3	prophage	Fusobacterium polymorphum	KCOM3036	KCOM3036	GCA_037904605.1	Complete Genome	170837	True	False	C021	True
+GCA_037898185.1_pp1	prophage	Fusobacterium polymorphum	KCOM1271	KCOM1271	GCA_037898185.1	Complete Genome	168786	True	False	C021	False
+GCA_002591515.1_pp3	prophage	Fusobacterium polymorphum	KCOM 1271 (=ChDC F305)	KCOM 1271 (=ChDC F305)	GCA_002591515.1	Scaffold	168785	True	False	C021	False
+GCA_037911935.1_pp1	prophage	Fusobacterium animalis	KCOM2877	KCOM2877	GCA_037911935.1	Complete Genome	47402	True	False	C022	True
+GCA_037911915.1_pp2	prophage	Fusobacterium animalis	KCOM2969	KCOM2969	GCA_037911915.1	Complete Genome	46538	True	False	C022	False
+GCA_037911905.1_pp3	prophage	Fusobacterium animalis	KCOM3127	KCOM3127	GCA_037911905.1	Complete Genome	46472	True	False	C022	False
+GCA_001296145.1_pp1	prophage	Fusobacterium animalis	KCOM 1325	KCOM 1325	GCA_001296145.1	Complete Genome	42417	True	False	C023	True
+GCA_037912025.1_pp1	prophage	Fusobacterium animalis	KCOM1325	KCOM1325	GCA_037912025.1	Complete Genome	42417	True	False	C023	False
+GCA_000455985.1_pp2	prophage	Fusobacterium animalis	ChDC F324	ChDC F324	GCA_000455985.1	Contig	39661	True	False	C023	False
+GCA_001296085.1_pp2	prophage	Fusobacterium animalis	KCOM 1279	KCOM 1279	GCA_001296085.1	Complete Genome	35204	False	False	C024	True
+GCA_037912275.1_pp1	prophage	Fusobacterium animalis	KCOM1279	KCOM1279	GCA_037912275.1	Complete Genome	30844	False	False	C024	False
+GCA_060922715.1_pp2	prophage	Fusobacterium animalis		SAMN60645155	GCA_060922715.1	Contig	34552	False	False	C024	False
+GCA_045159975.1_pp1	prophage	Fusobacterium polymorphum	SB047	SB047	GCA_045159975.1	Chromosome	41823	True	False	C025	True
+GCA_037031465.1_pp1	prophage	Fusobacterium polymorphum	C47A	C47A	GCA_037031465.1	Contig	42177	True	False	C025	False
+GCA_037031385.1_pp2	prophage	Fusobacterium polymorphum	C60P	C60P	GCA_037031385.1	Contig	41823	True	False	C025	False
+GCA_045159975.1_pp2	prophage	Fusobacterium polymorphum	SB047	SB047	GCA_045159975.1	Chromosome	35616	False	False	C026	True
+GCA_037031385.1_pp1	prophage	Fusobacterium polymorphum	C60P	C60P	GCA_037031385.1	Contig	35550	False	False	C026	False
+GCA_037031465.1_pp2	prophage	Fusobacterium polymorphum	C47A	C47A	GCA_037031465.1	Contig	35262	False	False	C026	False
+GCA_050232215.1_pp1	prophage	Fusobacterium polymorphum	KCOM1248	KCOM1248	GCA_050232215.1	Complete Genome	43652	True	False	C027	True
+GCA_002591505.1_pp1	prophage	Fusobacterium polymorphum	KCOM 1248 (=ChDC F113)	KCOM 1248 (=ChDC F113)	GCA_002591505.1	Scaffold	43652	True	False	C027	False
+GCA_002761915.1_pp1	prophage	Fusobacterium polymorphum	KCOM 1265	KCOM 1265	GCA_002761915.1	Contig	43262	True	False	C027	False
+GCA_056820395.1_pp1	prophage	Fusobacterium nucleatum	CJ001	CJ001	GCA_056820395.1	Complete Genome	34356	True	False	C028	True
+GCA_002591555.1_pp3	prophage	Fusobacterium polymorphum	KCOM 1002 (=ChDC F175)	KCOM 1002 (=ChDC F175)	GCA_002591555.1	Scaffold	33938	True	False	C028	False
+GCA_060922715.1_pp1	prophage	Fusobacterium animalis		SAMN60645155	GCA_060922715.1	Contig	37071	True	False	C028	False
+GCA_037889015.1_pp1	prophage	Fusobacterium animalis	SB010	SB010	GCA_037889015.1	Complete Genome	35022	True	False	C029	True
+GCA_000400875.1_pp1	prophage	Fusobacterium animalis	4_8	4_8	GCA_000400875.1	Complete Genome	35019	True	False	C029	False
+GCA_981815385.1_pp1	prophage	Fusobacterium animalis		SAMEA121860593	GCA_981815385.1	Contig	34527	True	True	C029	False
+ON464762.1	known phage	known phage					41353	True	False	C030	True
+ON464760.1	known phage	known phage					41329	True	False	C030	False
+ON464761.1	known phage	known phage					38962	True	False	C030	False
+ON464764.1	known phage	known phage					180231	True	False	C031	True
+ON464763.1	known phage	known phage					178458	True	False	C031	False
+PV175345.1	known phage	known phage					174521	True	False	C031	False
+GCA_001296165.1_pp1	prophage	Fusobacterium nucleatum subsp. nucleatum	KCOM 1322	KCOM 1322	GCA_001296165.1	Complete Genome	45398	True	False	C032	True
+GCA_002211605.1_pp1	prophage	Fusobacterium nucleatum subsp. nucleatum	ChDC F317	ChDC F317	GCA_002211605.1	Complete Genome	43750	True	False	C032	False
+GCA_036323155.1_pp1	prophage	Fusobacterium nucleatum	C-V3	C-V3	GCA_036323155.1	Complete Genome	39596	True	False	C033	True
+GCA_036323255.1_pp1	prophage	Fusobacterium nucleatum	S-V3	S-V3	GCA_036323255.1	Complete Genome	39596	True	False	C033	False
+GCA_036542165.1_pp1	prophage	Fusobacterium polymorphum	IOOS_98	IOOS_98	GCA_036542165.1	Chromosome	10058	False	False	C034	True
+GCA_027682085.1_pp1	prophage	Fusobacterium polymorphum	AF55-12MHA	AF55-12MHA	GCA_027682085.1	Scaffold	10068	False	False	C034	False
+GCA_037031645.1_pp1	prophage	Fusobacterium polymorphum	190B	190B	GCA_037031645.1	Contig	40914	True	False	C035	True
+GCA_037031565.1_pp1	prophage	Fusobacterium polymorphum	190Ad	190Ad	GCA_037031565.1	Contig	39450	True	False	C035	False
+GCA_037031645.1_pp2	prophage	Fusobacterium polymorphum	190B	190B	GCA_037031645.1	Contig	35882	True	False	C036	True
+GCA_037031565.1_pp2	prophage	Fusobacterium polymorphum	190Ad	190Ad	GCA_037031565.1	Contig	35217	True	False	C036	False
+GCA_037031665.1_pp2	prophage	Fusobacterium polymorphum	182A	182A	GCA_037031665.1	Contig	36859	True	True	C037	True
+GCA_037032265.1_pp2	prophage	Fusobacterium polymorphum	170A1	170A1	GCA_037032265.1	Contig	35319	True	True	C037	False
+GCA_037032425.1_pp3	prophage	Fusobacterium polymorphum	41A	41A	GCA_037032425.1	Contig	47571	True	False	C038	True
+GCA_037032485.1_pp1	prophage	Fusobacterium polymorphum	41B2	41B2	GCA_037032485.1	Contig	47571	True	False	C038	False
+GCA_037031925.1_pp1	prophage	Fusobacterium polymorphum	139C	139C	GCA_037031925.1	Contig	41649	True	False	C039	True
+GCA_037032505.1_pp1	prophage	Fusobacterium polymorphum	139A	139A	GCA_037032505.1	Contig	41649	True	False	C039	False
+GCA_037888995.1_pp2	prophage	Fusobacterium animalis	SB012	SB012	GCA_037888995.1	Complete Genome	36510	True	False	C040	True
+GCA_037031705.1_pp2	prophage	Fusobacterium polymorphum	179B	179B	GCA_037031705.1	Contig	36037	True	False	C040	False
+GCA_037889345.1_pp1	prophage	Fusobacterium nucleatum	KCOM3182	KCOM3182	GCA_037889345.1	Complete Genome	45788	True	False	C041	True
+GCA_037889185.1_pp1	prophage	Fusobacterium nucleatum	KCOM3208	KCOM3208	GCA_037889185.1	Complete Genome	43357	True	False	C041	False
+GCA_037898185.1_pp2	prophage	Fusobacterium polymorphum	KCOM1271	KCOM1271	GCA_037898185.1	Complete Genome	34912	True	False	C042	True
+GCA_002591515.1_pp2	prophage	Fusobacterium polymorphum	KCOM 1271 (=ChDC F305)	KCOM 1271 (=ChDC F305)	GCA_002591515.1	Scaffold	34911	True	False	C042	False
+GCA_037898185.1_pp3	prophage	Fusobacterium polymorphum	KCOM1271	KCOM1271	GCA_037898185.1	Complete Genome	42854	True	False	C043	True
+GCA_002591515.1_pp1	prophage	Fusobacterium polymorphum	KCOM 1271 (=ChDC F305)	KCOM 1271 (=ChDC F305)	GCA_002591515.1	Scaffold	42830	True	False	C043	False
+GCA_037898185.1_pp4	prophage	Fusobacterium polymorphum	KCOM1271	KCOM1271	GCA_037898185.1	Complete Genome	61899	True	False	C044	True
+GCA_002591515.1_pp4	prophage	Fusobacterium polymorphum	KCOM 1271 (=ChDC F305)	KCOM 1271 (=ChDC F305)	GCA_002591515.1	Scaffold	61475	True	False	C044	False
+GCA_037905245.1_pp2	prophage	Fusobacterium animalis	KCOM1280	KCOM1280	GCA_037905245.1	Complete Genome	39808	True	False	C045	True
+GCA_002573475.1_pp1	prophage	Fusobacterium animalis	KCOM 1280 (= ChDC F318)	KCOM 1280 (= ChDC F318)	GCA_002573475.1	Contig	40299	True	False	C045	False
+GCA_037906325.1_pp2	prophage	Fusobacterium polymorphum	KCOM1267	KCOM1267	GCA_037906325.1	Complete Genome	37440	True	False	C046	True
+GCA_002591475.1_pp2	prophage	Fusobacterium polymorphum	KCOM 1267(=ChDC F290)	KCOM 1267(=ChDC F290)	GCA_002591475.1	Scaffold	37440	True	False	C046	False
+GCA_037906325.1_pp3	prophage	Fusobacterium polymorphum	KCOM1267	KCOM1267	GCA_037906325.1	Complete Genome	43946	True	False	C047	True
+GCA_002591475.1_pp3	prophage	Fusobacterium polymorphum	KCOM 1267(=ChDC F290)	KCOM 1267(=ChDC F290)	GCA_002591475.1	Scaffold	43946	True	False	C047	False
+GCA_037906365.1_pp1	prophage	Fusobacterium polymorphum	SB004	SB004	GCA_037906365.1	Complete Genome	42177	True	False	C048	True
+GCA_037889025.1_pp1	prophage	Fusobacterium polymorphum	SB005	SB005	GCA_037889025.1	Complete Genome	42176	True	False	C048	False
+GCA_037907055.1_pp2	prophage	Fusobacterium animalis	SB062	SB062	GCA_037907055.1	Complete Genome	45783	True	False	C049	True
+GCA_037908355.1_pp2	prophage	Fusobacterium animalis	SB061	SB061	GCA_037908355.1	Complete Genome	45783	True	False	C049	False
+GCA_002764055.1_pp1	prophage	Fusobacterium nucleatum	KCOM 2931	KCOM 2931	GCA_002764055.1	Complete Genome	44674	True	False	C050	True
+GCA_037911865.1_pp1	prophage	Fusobacterium nucleatum	KCOM2931	KCOM2931	GCA_037911865.1	Complete Genome	44674	True	False	C050	False
+GCA_037911885.1_pp1	prophage	Fusobacterium animalis	KCOM3229	KCOM3229	GCA_037911885.1	Complete Genome	57295	True	False	C051	True
+GCA_019552125.1_pp2	prophage	Fusobacterium animalis	THCT5A4	THCT5A4	GCA_019552125.1	Complete Genome	55689	True	False	C051	False
+GCA_037911985.1_pp1	prophage	Fusobacterium polymorphum	KCOM2517	KCOM2517	GCA_037911985.1	Complete Genome	39680	True	False	C052	True
+GCA_037911995.1_pp1	prophage	Fusobacterium polymorphum	KCOM2510	KCOM2510	GCA_037911995.1	Chromosome	40747	True	False	C052	False
+GCA_037912015.1_pp1	prophage	Fusobacterium polymorphum	KCOM1330	KCOM1330	GCA_037912015.1	Complete Genome	42388	True	False	C053	True
+GCA_002591645.1_pp1	prophage	Fusobacterium polymorphum	KCOM 1330 (=ChDC F330)	KCOM 1330 (=ChDC F330)	GCA_002591645.1	Scaffold	42388	True	False	C053	False
+GCA_037912275.1_pp2	prophage	Fusobacterium animalis	KCOM1279	KCOM1279	GCA_037912275.1	Complete Genome	44908	True	False	C054	True
+GCA_001296085.1_pp1	prophage	Fusobacterium animalis	KCOM 1279	KCOM 1279	GCA_001296085.1	Complete Genome	44752	True	False	C054	False
+GCA_037906355.1_pp2	prophage	Fusobacterium animalis	SB008	SB008	GCA_037906355.1	Complete Genome	40916	True	False	C055	True
+GCA_045159985.1_pp1	prophage	Fusobacterium animalis	SB050	SB050	GCA_045159985.1	Complete Genome	40916	True	False	C055	False
+GCA_048313155.1_pp2	prophage	Fusobacterium polymorphum	CTI-6	CTI-6	GCA_048313155.1	Complete Genome	42530	True	False	C056	True
+GCA_037954595.1_pp1	prophage	Fusobacterium nucleatum	KCOM2205	KCOM2205	GCA_037954595.1	Complete Genome	41161	True	False	C056	False
+GCA_037889125.1_pp1	prophage	Fusobacterium nucleatum	KCOM3756	KCOM3756	GCA_037889125.1	Complete Genome	31538	False	False	C057	True
+GCA_050233295.1_pp1	prophage	Fusobacterium nucleatum	KCOM3788	KCOM3788	GCA_050233295.1	Complete Genome	31535	False	False	C057	False
+GCA_037889125.1_pp2	prophage	Fusobacterium nucleatum	KCOM3756	KCOM3756	GCA_037889125.1	Complete Genome	53364	True	False	C058	True
+GCA_050233295.1_pp2	prophage	Fusobacterium nucleatum	KCOM3788	KCOM3788	GCA_050233295.1	Complete Genome	53363	True	False	C058	False
+GCA_037911955.1_pp2	prophage	Fusobacterium animalis	KCOM2765	KCOM2765	GCA_037911955.1	Complete Genome	42002	True	False	C059	True
+GCA_056818395.1_pp3	prophage	Fusobacterium animalis	CJ007	CJ007	GCA_056818395.1	Complete Genome	38492	True	False	C059	False
+GCA_056822265.1_pp1	prophage	Fusobacterium animalis	N5B24	N5B24	GCA_056822265.1	Complete Genome	33534	True	False	C060	True
+GCA_037032465.1_pp1	prophage	Fusobacterium polymorphum	148A1	148A1	GCA_037032465.1	Contig	34037	True	False	C060	False
+GCA_056822985.1_pp3	prophage	Fusobacterium animalis	N4A24	N4A24	GCA_056822985.1	Complete Genome	37768	True	False	C061	True
+GCA_037897515.1_pp1	prophage	Fusobacterium animalis	SB026	SB026	GCA_037897515.1	Complete Genome	36858	True	False	C061	False
+GCA_037904575.1_pp1	prophage	Fusobacterium animalis	KCOM3774	KCOM3774	GCA_037904575.1	Complete Genome	45387	True	False	C062	True
+GCA_061133335.1_pp1	prophage	Fusobacterium animalis		SAMN38605533	GCA_061133335.1	Scaffold	40790	True	False	C062	False
+GCA_024140205.1_pp1	prophage	Fusobacterium nucleatum	CNGBCC1850030	CNGBCC1850030	GCA_024140205.1	Contig	44277	True	False	C063	True
+GCA_900450795.1_pp1	prophage	Fusobacterium nucleatum	NCTC11326	NCTC11326	GCA_900450795.1	Contig	44277	True	False	C063	False
+GCA_000162235.2_pp1	prophage	Fusobacterium vincentii	3_1_36A2	3_1_36A2	GCA_000162235.2	Complete Genome	32475	False	False	C064	True
+GCA_902381645.1_pp1	prophage	Fusobacterium nucleatum		SAMEA5850850	GCA_902381645.1	Complete Genome	32475	False	False	C064	False
+GCA_000162235.2_pp2	prophage	Fusobacterium vincentii	3_1_36A2	3_1_36A2	GCA_000162235.2	Complete Genome	41830	True	False	C065	True
+GCA_902381645.1_pp2	prophage	Fusobacterium nucleatum		SAMEA5850850	GCA_902381645.1	Complete Genome	41830	True	False	C065	False
+GCA_963281125.1_pp1	prophage	Fusobacterium nucleatum		SAMEA114260477	GCA_963281125.1	Complete Genome	33023	False	False	C066	True
+GCA_901873415.1_pp1	prophage	Fusobacterium nucleatum		SAMEA5664356	GCA_901873415.1	Contig	33023	False	False	C066	False
+OQ808963.1	known phage	known phage					104039	True	False	C067	True
+OQ808965.1	known phage	known phage					97905	True	False	C067	False
+GCA_000158535.2_pp2	prophage	Fusobacterium animalis	D11	D11	GCA_000158535.2	Scaffold	42778	True	False	C068	True
+GCA_000218655.1_pp1	prophage	Fusobacterium animalis	11_3_2	11_3_2	GCA_000218655.1	Scaffold	34824	True	False	C069	True
+GCA_000218655.1_pp3	prophage	Fusobacterium animalis	11_3_2	11_3_2	GCA_000218655.1	Scaffold	37230	True	False	C070	True
+GCA_000455985.1_pp1	prophage	Fusobacterium animalis	ChDC F324	ChDC F324	GCA_000455985.1	Contig	3444	False	False	C071	True
+GCA_000479205.1_pp1	prophage	Fusobacterium nucleatum	CTI-7	CTI-7	GCA_000479205.1	Scaffold	25118	True	False	C072	True
+GCA_002202115.1_pp1	prophage	Fusobacterium polymorphum	KCOM 1260 (=ChDC F218)	KCOM 1260 (=ChDC F218)	GCA_002202115.1	Chromosome	43059	True	False	C073	True
+GCA_002573625.1_pp1	prophage	Fusobacterium polymorphum	KCOM 1232 (= ChDC F37)	KCOM 1232 (= ChDC F37)	GCA_002573625.1	Scaffold	52238	True	False	C074	True
+GCA_002573625.1_pp2	prophage	Fusobacterium polymorphum	KCOM 1232 (= ChDC F37)	KCOM 1232 (= ChDC F37)	GCA_002573625.1	Scaffold	47572	True	False	C075	True
+GCA_002573625.1_pp3	prophage	Fusobacterium polymorphum	KCOM 1232 (= ChDC F37)	KCOM 1232 (= ChDC F37)	GCA_002573625.1	Scaffold	37777	True	False	C076	True
+GCA_002573625.1_pp4	prophage	Fusobacterium polymorphum	KCOM 1232 (= ChDC F37)	KCOM 1232 (= ChDC F37)	GCA_002573625.1	Scaffold	47421	True	False	C077	True
+GCA_002573625.1_pp5	prophage	Fusobacterium polymorphum	KCOM 1232 (= ChDC F37)	KCOM 1232 (= ChDC F37)	GCA_002573625.1	Scaffold	33996	True	False	C078	True
+GCA_002591475.1_pp1	prophage	Fusobacterium polymorphum	KCOM 1267(=ChDC F290)	KCOM 1267(=ChDC F290)	GCA_002591475.1	Scaffold	18580	False	False	C079	True
+GCA_002591555.1_pp1	prophage	Fusobacterium polymorphum	KCOM 1002 (=ChDC F175)	KCOM 1002 (=ChDC F175)	GCA_002591555.1	Scaffold	38499	False	False	C080	True
+GCA_002591645.1_pp2	prophage	Fusobacterium polymorphum	KCOM 1330 (=ChDC F330)	KCOM 1330 (=ChDC F330)	GCA_002591645.1	Scaffold	57733	True	False	C081	True
+GCA_008633215.1_pp1	prophage	Fusobacterium nucleatum	13-08-02	13-08-02	GCA_008633215.1	Contig	41293	True	False	C082	True
+GCA_019552045.1_pp1	prophage	Fusobacterium polymorphum	THCT15E1	THCT15E1	GCA_019552045.1	Complete Genome	38360	True	False	C083	True
+GCA_019552105.1_pp1	prophage	Fusobacterium animalis	THCT6B3	THCT6B3	GCA_019552105.1	Complete Genome	50126	True	False	C084	True
+GCA_028621995.1_pp1	prophage	Fusobacterium nucleatum	FNU	FNU	GCA_028621995.1	Complete Genome	38564	True	False	C085	True
+GCA_029846465.1_pp1	prophage	Fusobacterium nucleatum	Fn11kaz	Fn11kaz	GCA_029846465.1	Contig	39849	True	False	C086	True
+GCA_035321765.1_pp1	prophage	Fusobacterium polymorphum	43A3	43A3	GCA_035321765.1	Complete Genome	37375	True	False	C087	True
+GCA_035321985.1_pp1	prophage	Fusobacterium polymorphum	40A2	40A2	GCA_035321985.1	Complete Genome	41617	True	False	C088	True
+GCA_035321985.1_pp2	prophage	Fusobacterium polymorphum	40A2	40A2	GCA_035321985.1	Complete Genome	11488	False	False	C089	True
+GCA_036323455.1_pp1	prophage	Fusobacterium nucleatum	TDC100	TDC100	GCA_036323455.1	Complete Genome	43482	True	False	C090	True
+GCA_037031325.1_pp2	prophage	Fusobacterium polymorphum	C73Pd	C73Pd	GCA_037031325.1	Contig	38698	True	False	C091	True
+GCA_037031365.1_pp1	prophage	Fusobacterium polymorphum	C65Bd	C65Bd	GCA_037031365.1	Contig	33368	True	False	C092	True
+GCA_037031435.1_pp1	prophage	Fusobacterium polymorphum	C55Bd	C55Bd	GCA_037031435.1	Contig	36074	True	False	C093	True
+GCA_037031665.1_pp1	prophage	Fusobacterium polymorphum	182A	182A	GCA_037031665.1	Contig	33838	True	False	C094	True
+GCA_037031665.1_pp3	prophage	Fusobacterium polymorphum	182A	182A	GCA_037031665.1	Contig	29076	True	False	C095	True
+GCA_037031705.1_pp1	prophage	Fusobacterium polymorphum	179B	179B	GCA_037031705.1	Contig	40628	True	False	C096	True
+GCA_037031705.1_pp3	prophage	Fusobacterium polymorphum	179B	179B	GCA_037031705.1	Contig	33565	True	False	C097	True
+GCA_037031705.1_pp5	prophage	Fusobacterium polymorphum	179B	179B	GCA_037031705.1	Contig	39351	True	False	C098	True
+GCA_037031725.1_pp1	prophage	Fusobacterium polymorphum	172Bd	172Bd	GCA_037031725.1	Contig	22936	True	False	C099	True
+GCA_037031725.1_pp2	prophage	Fusobacterium polymorphum	172Bd	172Bd	GCA_037031725.1	Contig	12951	False	False	C100	True
+GCA_037031745.1_pp1	prophage	Fusobacterium polymorphum	178Ad	178Ad	GCA_037031745.1	Contig	47930	True	False	C101	True
+GCA_037031745.1_pp2	prophage	Fusobacterium polymorphum	178Ad	178Ad	GCA_037031745.1	Contig	46792	True	False	C102	True
+GCA_037031785.1_pp1	prophage	Fusobacterium polymorphum	166B	166B	GCA_037031785.1	Contig	30434	False	False	C103	True
+GCA_037031785.1_pp2	prophage	Fusobacterium polymorphum	166B	166B	GCA_037031785.1	Contig	49146	True	False	C104	True
+GCA_037032145.1_pp1	prophage	Fusobacterium polymorphum	199Bi	199Bi	GCA_037032145.1	Contig	171998	True	False	C105	True
+GCA_037032145.1_pp2	prophage	Fusobacterium polymorphum	199Bi	199Bi	GCA_037032145.1	Contig	39860	True	False	C106	True
+GCA_037032225.1_pp1	prophage	Fusobacterium polymorphum	181B	181B	GCA_037032225.1	Contig	34371	True	False	C107	True
+GCA_037032245.1_pp1	prophage	Fusobacterium polymorphum	172B	172B	GCA_037032245.1	Contig	34936	True	False	C108	True
+GCA_037032265.1_pp1	prophage	Fusobacterium polymorphum	170A1	170A1	GCA_037032265.1	Contig	42126	True	True	C109	True
+GCA_037032305.1_pp1	prophage	Fusobacterium polymorphum	165B	165B	GCA_037032305.1	Contig	33300	False	False	C110	True
+GCA_037032405.1_pp1	prophage	Fusobacterium polymorphum	122B	122B	GCA_037032405.1	Contig	16073	False	False	C111	True
+GCA_037032405.1_pp2	prophage	Fusobacterium polymorphum	122B	122B	GCA_037032405.1	Contig	43073	True	False	C112	True
+GCA_037032405.1_pp3	prophage	Fusobacterium polymorphum	122B	122B	GCA_037032405.1	Contig	26063	True	True	C113	True
+GCA_037032405.1_pp4	prophage	Fusobacterium polymorphum	122B	122B	GCA_037032405.1	Contig	9784	False	False	C114	True
+GCA_037577715.1_pp1	prophage	Fusobacterium nucleatum	KCOM3157	KCOM3157	GCA_037577715.1	Contig	33984	True	False	C115	True
+GCA_037578025.1_pp1	prophage	Fusobacterium nucleatum	SB067	SB067	GCA_037578025.1	Contig	16930	False	True	C116	True
+GCA_037578025.1_pp2	prophage	Fusobacterium nucleatum	SB067	SB067	GCA_037578025.1	Contig	16580	False	True	C117	True
+GCA_037578025.1_pp3	prophage	Fusobacterium nucleatum	SB067	SB067	GCA_037578025.1	Contig	20890	False	False	C118	True
+GCA_037578025.1_pp4	prophage	Fusobacterium nucleatum	SB067	SB067	GCA_037578025.1	Contig	34679	False	False	C119	True
+GCA_037578025.1_pp5	prophage	Fusobacterium nucleatum	SB067	SB067	GCA_037578025.1	Contig	24001	False	False	C120	True
+GCA_037888955.1_pp1	prophage	Fusobacterium animalis	SB018	SB018	GCA_037888955.1	Complete Genome	42895	True	False	C121	True
+GCA_037888985.1_pp1	prophage	Fusobacterium polymorphum	SB013	SB013	GCA_037888985.1	Complete Genome	41379	True	False	C122	True
+GCA_037888985.1_pp2	prophage	Fusobacterium polymorphum	SB013	SB013	GCA_037888985.1	Complete Genome	66008	True	False	C123	True
+GCA_037888995.1_pp1	prophage	Fusobacterium animalis	SB012	SB012	GCA_037888995.1	Complete Genome	36582	True	False	C124	True
+GCA_037889055.1_pp1	prophage	Fusobacterium nucleatum	SB049	SB049	GCA_037889055.1	Complete Genome	40358	True	False	C125	True
+GCA_037889065.1_pp3	prophage	Fusobacterium nucleatum	SB048	SB048	GCA_037889065.1	Complete Genome	41244	True	False	C126	True
+GCA_037889095.1_pp1	prophage	Fusobacterium nucleatum	SB032	SB032	GCA_037889095.1	Complete Genome	39127	False	False	C127	True
+GCA_037889105.1_pp1	prophage	Fusobacterium nucleatum	SB030	SB030	GCA_037889105.1	Complete Genome	37820	True	False	C128	True
+GCA_037889115.1_pp1	prophage	Fusobacterium nucleatum	KCOM3764	KCOM3764	GCA_037889115.1	Complete Genome	38002	True	False	C129	True
+GCA_037889115.1_pp2	prophage	Fusobacterium nucleatum	KCOM3764	KCOM3764	GCA_037889115.1	Complete Genome	60521	True	False	C130	True
+GCA_037889135.1_pp1	prophage	Fusobacterium nucleatum	KCOM3714	KCOM3714	GCA_037889135.1	Complete Genome	81528	True	False	C131	True
+GCA_037889155.1_pp1	prophage	Fusobacterium nucleatum	KCOM3503	KCOM3503	GCA_037889155.1	Complete Genome	39551	True	False	C132	True
+GCA_037889195.1_pp1	prophage	Fusobacterium nucleatum	KCOM3205	KCOM3205	GCA_037889195.1	Complete Genome	37397	True	False	C133	True
+GCA_037889195.1_pp2	prophage	Fusobacterium nucleatum	KCOM3205	KCOM3205	GCA_037889195.1	Complete Genome	38933	True	False	C134	True
+GCA_037889195.1_pp3	prophage	Fusobacterium nucleatum	KCOM3205	KCOM3205	GCA_037889195.1	Complete Genome	43684	True	False	C135	True
+GCA_037889215.1_pp1	prophage	Fusobacterium nucleatum	KCOM3154	KCOM3154	GCA_037889215.1	Complete Genome	44458	True	False	C136	True
+GCA_037889215.1_pp2	prophage	Fusobacterium nucleatum	KCOM3154	KCOM3154	GCA_037889215.1	Complete Genome	38910	True	False	C137	True
+GCA_037889225.1_pp1	prophage	Fusobacterium nucleatum	KCOM2907	KCOM2907	GCA_037889225.1	Complete Genome	38209	False	False	C138	True
+GCA_037889235.1_pp1	prophage	Fusobacterium nucleatum	KCOM2902	KCOM2902	GCA_037889235.1	Complete Genome	38250	True	False	C139	True
+GCA_037889265.1_pp1	prophage	Fusobacterium nucleatum	KCOM2847	KCOM2847	GCA_037889265.1	Complete Genome	40799	True	False	C140	True
+GCA_037889335.1_pp1	prophage	Fusobacterium nucleatum	KCOM3412	KCOM3412	GCA_037889335.1	Complete Genome	41288	True	False	C141	True
+GCA_037889365.1_pp1	prophage	Fusobacterium nucleatum	KCOM3758	KCOM3758	GCA_037889365.1	Complete Genome	34623	False	False	C142	True
+GCA_037893545.1_pp1	prophage	Fusobacterium nucleatum	SB015	SB015	GCA_037893545.1	Complete Genome	41507	True	False	C143	True
+GCA_037893695.1_pp1	prophage	Fusobacterium polymorphum	SB009	SB009	GCA_037893695.1	Complete Genome	49536	True	False	C144	True
+GCA_037897425.1_pp1	prophage	Fusobacterium animalis	SB031	SB031	GCA_037897425.1	Complete Genome	39832	True	False	C145	True
+GCA_037897485.1_pp2	prophage	Fusobacterium animalis	SB029	SB029	GCA_037897485.1	Complete Genome	43052	True	False	C146	True
+GCA_037897485.1_pp3	prophage	Fusobacterium animalis	SB029	SB029	GCA_037897485.1	Complete Genome	31368	False	False	C147	True
+GCA_037897545.1_pp1	prophage	Fusobacterium animalis	SB024	SB024	GCA_037897545.1	Complete Genome	47870	True	False	C148	True
+GCA_037897545.1_pp2	prophage	Fusobacterium animalis	SB024	SB024	GCA_037897545.1	Complete Genome	42130	True	False	C149	True
+GCA_037897545.1_pp3	prophage	Fusobacterium animalis	SB024	SB024	GCA_037897545.1	Complete Genome	14398	False	False	C150	True
+GCA_037897545.1_pp4	prophage	Fusobacterium animalis	SB024	SB024	GCA_037897545.1	Complete Genome	72962	True	False	C151	True
+GCA_037904225.1_pp2	prophage	Fusobacterium nucleatum	SB019	SB019	GCA_037904225.1	Complete Genome	28661	False	False	C152	True
+GCA_037904595.1_pp1	prophage	Fusobacterium animalis	KCOM3367	KCOM3367	GCA_037904595.1	Complete Genome	36981	False	False	C153	True
+GCA_037904605.1_pp1	prophage	Fusobacterium polymorphum	KCOM3036	KCOM3036	GCA_037904605.1	Complete Genome	44909	True	False	C154	True
+GCA_037904935.1_pp1	prophage	Fusobacterium polymorphum	KCOM2500	KCOM2500	GCA_037904935.1	Complete Genome	41023	True	False	C155	True
+GCA_037906325.1_pp1	prophage	Fusobacterium polymorphum	KCOM1267	KCOM1267	GCA_037906325.1	Complete Genome	43241	True	False	C156	True
+GCA_037911835.1_pp1	prophage	Fusobacterium nucleatum	SB054	SB054	GCA_037911835.1	Complete Genome	40625	True	False	C157	True
+GCA_037911875.1_pp2	prophage	Fusobacterium animalis	KCOM3645	KCOM3645	GCA_037911875.1	Complete Genome	52304	True	False	C158	True
+GCA_037911915.1_pp1	prophage	Fusobacterium animalis	KCOM2969	KCOM2969	GCA_037911915.1	Complete Genome	43347	True	False	C159	True
+GCA_037911955.1_pp1	prophage	Fusobacterium animalis	KCOM2765	KCOM2765	GCA_037911955.1	Complete Genome	46985	True	False	C160	True
+GCA_037911965.1_pp1	prophage	Fusobacterium polymorphum	KCOM2594	KCOM2594	GCA_037911965.1	Complete Genome	40939	True	False	C161	True
+GCA_037911965.1_pp2	prophage	Fusobacterium polymorphum	KCOM2594	KCOM2594	GCA_037911965.1	Complete Genome	43636	True	False	C162	True
+GCA_037911965.1_pp3	prophage	Fusobacterium polymorphum	KCOM2594	KCOM2594	GCA_037911965.1	Complete Genome	44006	True	False	C163	True
+GCA_037911975.1_pp2	prophage	Fusobacterium animalis	KCOM2538	KCOM2538	GCA_037911975.1	Complete Genome	40045	True	False	C164	True
+GCA_037912005.1_pp1	prophage	Fusobacterium polymorphum	KCOM2446	KCOM2446	GCA_037912005.1	Complete Genome	85609	True	False	C165	True
+GCA_037953935.1_pp1	prophage	Fusobacterium nucleatum	KCOM2013	KCOM2013	GCA_037953935.1	Complete Genome	36448	True	False	C166	True
+GCA_037955165.1_pp1	prophage	Fusobacterium nucleatum	KCOM3363	KCOM3363	GCA_037955165.1	Complete Genome	38909	False	False	C167	True
+GCA_037975335.1_pp1	prophage	Fusobacterium nucleatum	KCOM3187	KCOM3187	GCA_037975335.1	Complete Genome	34293	False	False	C168	True
+GCA_041027385.1_pp1	prophage	Fusobacterium animalis	1-A-36	1-A-36	GCA_041027385.1	Contig	31707	False	False	C169	True
+GCA_041027385.1_pp2	prophage	Fusobacterium animalis	1-A-36	1-A-36	GCA_041027385.1	Contig	53988	True	False	C170	True
+GCA_041027465.1_pp1	prophage	Fusobacterium animalis	2_6JVN3	2_6JVN3	GCA_041027465.1	Contig	57182	True	False	C171	True
+GCA_041520925.1_pp2	prophage	Fusobacterium animalis	Fn57kaz	Fn57kaz	GCA_041520925.1	Contig	40166	True	False	C172	True
+GCA_041520955.1_pp1	prophage	Fusobacterium animalis	Fn33kaz	Fn33kaz	GCA_041520955.1	Contig	52649	True	False	C173	True
+GCA_041520955.1_pp2	prophage	Fusobacterium animalis	Fn33kaz	Fn33kaz	GCA_041520955.1	Contig	40108	True	False	C174	True
+GCA_042640225.1_pp1	prophage	Fusobacterium polymorphum		SAMN43112107	GCA_042640225.1	Contig	28075	True	False	C175	True
+GCA_043421055.1_pp1	prophage	Fusobacterium animalis	CTI-5	CTI-5	GCA_043421055.1	Contig	42729	True	False	C176	True
+GCA_045159905.1_pp2	prophage	Fusobacterium animalis	SB033	SB033	GCA_045159905.1	Complete Genome	59491	True	False	C177	True
+GCA_045159925.1_pp1	prophage	Fusobacterium nucleatum	SB038	SB038	GCA_045159925.1	Complete Genome	33214	False	False	C178	True
+GCA_045159935.1_pp1	prophage	Fusobacterium animalis	SB041	SB041	GCA_045159935.1	Complete Genome	30377	False	False	C179	True
+GCA_045159935.1_pp2	prophage	Fusobacterium animalis	SB041	SB041	GCA_045159935.1	Complete Genome	43446	True	False	C180	True
+GCA_045159955.1_pp2	prophage	Fusobacterium animalis	SB045	SB045	GCA_045159955.1	Complete Genome	47299	True	False	C181	True
+GCA_048313155.1_pp1	prophage	Fusobacterium polymorphum	CTI-6	CTI-6	GCA_048313155.1	Complete Genome	41356	True	False	C182	True
+GCA_054696675.1_pp1	prophage	Fusobacterium polymorphum	Co30795	Co30795	GCA_054696675.1	Contig	17993	False	True	C183	True
+GCA_054696675.1_pp2	prophage	Fusobacterium polymorphum	Co30795	Co30795	GCA_054696675.1	Contig	14038	False	True	C184	True
+GCA_056531045.1_pp1	prophage	Fusobacterium animalis		SAMN56386247	GCA_056531045.1	Complete Genome	46578	True	False	C185	True
+GCA_056818395.1_pp4	prophage	Fusobacterium animalis	CJ007	CJ007	GCA_056818395.1	Complete Genome	40592	True	False	C186	True
+GCA_056819735.1_pp2	prophage	Fusobacterium animalis	CJ003	CJ003	GCA_056819735.1	Complete Genome	31819	True	False	C187	True
+GCA_056820395.1_pp2	prophage	Fusobacterium nucleatum	CJ001	CJ001	GCA_056820395.1	Complete Genome	70982	True	False	C188	True
+GCA_056821585.1_pp2	prophage	Fusobacterium nucleatum	N7B5	N7B5	GCA_056821585.1	Complete Genome	45391	True	False	C189	True
+GCA_056821655.1_pp1	prophage	Fusobacterium polymorphum	N6A30	N6A30	GCA_056821655.1	Complete Genome	45333	True	False	C190	True
+GCA_056822985.1_pp1	prophage	Fusobacterium animalis	N4A24	N4A24	GCA_056822985.1	Complete Genome	48533	True	False	C191	True
+GCA_056823505.1_pp1	prophage	Fusobacterium polymorphum	N18B9	N18B9	GCA_056823505.1	Complete Genome	40570	True	False	C192	True
+GCA_056823505.1_pp2	prophage	Fusobacterium polymorphum	N18B9	N18B9	GCA_056823505.1	Complete Genome	38955	True	False	C193	True
+GCA_056823505.1_pp4	prophage	Fusobacterium polymorphum	N18B9	N18B9	GCA_056823505.1	Complete Genome	46081	True	False	C194	True
+GCA_057667905.1_pp1	prophage	Fusobacterium polymorphum	3670	3670	GCA_057667905.1	Contig	31550	True	True	C195	True
+GCA_060495165.1_pp2	prophage	Fusobacterium animalis		SAMN38604779	GCA_060495165.1	Scaffold	39579	False	False	C196	True
+GCA_060922715.1_pp3	prophage	Fusobacterium animalis		SAMN60645155	GCA_060922715.1	Contig	42108	True	False	C197	True
+GCA_061041735.1_pp1	prophage	Fusobacterium animalis		SAMN60703819	GCA_061041735.1	Contig	36755	True	False	C198	True
+GCA_061133335.1_pp2	prophage	Fusobacterium animalis		SAMN38605533	GCA_061133335.1	Scaffold	21132	False	False	C199	True
+GCA_061133335.1_pp3	prophage	Fusobacterium animalis		SAMN38605533	GCA_061133335.1	Scaffold	8905	False	False	C200	True
+GCA_062024731.1_pp1	prophage	Fusobacterium animalis	JM99	JM99	GCA_062024731.1	Complete Genome	43967	True	False	C201	True
+GCA_959021795.1_pp1	prophage	Fusobacterium nucleatum		SAMEA114096764	GCA_959021795.1	Contig	25344	True	False	C202	True
+GCA_963514705.1_pp1	prophage	Fusobacterium nucleatum		SAMEA114443900	GCA_963514705.1	Contig	36457	True	True	C203	True
+GCA_963552365.1_pp1	prophage	Fusobacterium nucleatum		SAMEA114449002	GCA_963552365.1	Contig	86744	True	False	C204	True
+GCA_976990425.1_pp1	prophage	Fusobacterium nucleatum		SAMEA120312065	GCA_976990425.1	Contig	46329	True	True	C205	True
+GCA_977958065.1_pp1	prophage	Fusobacterium animalis		SAMEA120811021	GCA_977958065.1	Contig	27535	True	False	C206	True
+GCA_977976625.1_pp1	prophage	Fusobacterium animalis		SAMEA120848155	GCA_977976625.1	Contig	24546	True	False	C207	True
+GCA_981444205.1_pp1	prophage	Fusobacterium animalis		SAMEA121782218	GCA_981444205.1	Contig	13431	False	False	C208	True
+GCA_981456825.1_pp1	prophage	Fusobacterium nucleatum		SAMEA121781560	GCA_981456825.1	Contig	39182	True	False	C209	True
+GCA_981629295.1_pp1	prophage	Fusobacterium nucleatum		SAMEA121805696	GCA_981629295.1	Contig	11247	False	False	C210	True
+MK554696.1	known phage	known phage					130914	True	False	C211	True
+MZ503612.1	known phage	known phage					41888	True	False	C212	True
+ON464759.1	known phage	known phage					180066	True	False	C213	True
+OP004060.1	known phage	known phage					131515	True	False	C214	True
+OQ808964.1	known phage	known phage					44440	True	False	C215	True
+OR492271.1	known phage	known phage					85015	True	False	C216	True
+OR492272.1	known phage	known phage					37037	True	False	C217	True
+OR492273.1	known phage	known phage					36404	True	False	C218	True
+OR492274.1	known phage	known phage					43165	True	False	C219	True
+OR492275.1	known phage	known phage					34681	True	False	C220	True
+OR492276.1	known phage	known phage					111401	True	False	C221	True
+PQ464787.1	known phage	known phage					127354	True	False	C222	True
