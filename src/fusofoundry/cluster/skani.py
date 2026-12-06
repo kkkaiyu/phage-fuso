@@ -105,7 +105,7 @@ def cluster(fna_dir, summary, work_dir, out_dir, genome_table=None, known_fa=Non
     os.makedirs(out_dir, exist_ok=True)
     e = read_skani(tab)
     e = e[e["a"].isin(ids) & e["b"].isin(ids)]
-    e.to_csv(os.path.join(out_dir, "skani_edges.tsv"), sep="\t", index=False)
+    e.sort_values(["a", "b"], kind="mergesort").to_csv(os.path.join(out_dir, "skani_edges.tsv"), sep="\t", index=False)
 
     e["af_min"] = e[["af_a", "af_b"]].min(axis=1)
     print("\n== threshold sensitivity: number of clusters (single linkage)")
