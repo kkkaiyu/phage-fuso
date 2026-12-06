@@ -21,4 +21,4 @@ prophages:
   provirus_only: true
   min_virus_score: 0.8
   min_hallmarks: 1
-  id_mode: stable
+  id_mode: filtered

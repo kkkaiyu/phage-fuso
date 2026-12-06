@@ -141,11 +141,13 @@ def _acquire(sub):
     g.add_argument("--dry-run", action="store_true", help="print the NCBI commands only")
 
     ph = ac.add_parser("phages", help="fetch known phage sequences from GenBank by accession list")
-    ph.add_argument("--acc", required=True, help="accession list, one per line (e.g. final_acc.txt)")
+    _kp = __import__("fusofoundry.paths", fromlist=["x"]).pipeline_config().get("known_phages", {})
+    ph.add_argument("--acc", default=_kp.get("acc", "data/phages/final_acc.txt"),
+                    help="accession list, one per line (default: config/pipeline.yaml known_phages.acc)")
     ph.add_argument("--out", default="data/phages")
     ph.add_argument("--meta", help="NCBI Virus table (Accession, Completeness, ...) to check against")
     ph.add_argument("--batch", type=int, default=100)
-    ph.add_argument("--exclude", nargs="+", default=[], metavar="ACC",
+    ph.add_argument("--exclude", nargs="+", default=_kp.get("exclude", []), metavar="ACC",
                     help="accessions to drop from the list (e.g. a RefSeq copy of a GenBank record)")
     ph.set_defaults(run=lambda a: __import__("fusofoundry.acquire.phages", fromlist=["x"]).fetch(
         a.acc, a.out, a.meta, a.batch, a.exclude))

@@ -41,8 +41,12 @@ def main(argv=None):
     ap.add_argument("--window", type=int, default=3, help="genes on each side of a Tier A CDS for Tier C")
     ap.add_argument("--min-conf", choices=["any", "medium", "high"], default="any",
                     help="keep Tier A/A2/B only at this Phold confidence or better (Tier C is unaffected)")
-    ap.add_argument("--min-aa", type=int, default=0, help="minimum protein length for Tier C")
-    ap.add_argument("--anchor-baseplate", action="store_true",
+    from fusofoundry.paths import pipeline_config
+    cfg = pipeline_config().get("rbp", {}).get("extract", {})
+    ap.add_argument("--min-aa", type=int, default=cfg.get("min_aa", 0),
+                    help="minimum protein length for Tier C (default: config/pipeline.yaml)")
+    ap.add_argument("--anchor-baseplate", action=argparse.BooleanOptionalAction,
+                    default=bool(cfg.get("anchor_baseplate", False)),
                     help="also anchor Tier C on baseplate genes (for genomes with no Tier A)")
     a = ap.parse_args(argv)
     if a.scope:

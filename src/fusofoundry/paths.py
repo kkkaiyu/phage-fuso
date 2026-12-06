@@ -32,3 +32,13 @@ PHAGES_DIR = "data/phages"
 KNOWN_WORK = "work/known"
 KNOWN_RESULTS = "results/known"
 TAXMYPHAGE_DB = "db/taxmyphage_db"
+
+
+def pipeline_config() -> dict:
+    """config/pipeline.yaml as a dict ({} if the file is missing)."""
+    f = repo_root() / "config" / "pipeline.yaml"
+    if not f.exists():
+        return {}
+    import yaml
+    with open(f) as fh:
+        return yaml.safe_load(fh) or {}

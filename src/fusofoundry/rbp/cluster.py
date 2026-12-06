@@ -26,8 +26,10 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="fuso rbp cluster")
     ap.add_argument("--faa", default="results/known/rbp_candidates.faa")
     ap.add_argument("--out-dir", default="results/known/rbp")
-    ap.add_argument("--id", type=float, default=0.5, help="mmseqs --min-seq-id")
-    ap.add_argument("--cov", type=float, default=0.8, help="mmseqs -c (coverage of both sequences)")
+    from fusofoundry.paths import pipeline_config
+    cfg = pipeline_config().get("rbp", {}).get("cluster", {})
+    ap.add_argument("--id", type=float, default=cfg.get("id", 0.5), help="mmseqs --min-seq-id")
+    ap.add_argument("--cov", type=float, default=cfg.get("cov", 0.8), help="mmseqs -c (coverage of both sequences)")
     ap.add_argument("--threads", type=int, default=8)
     ap.add_argument("--tier", default="A", help="tier to cluster (A, A2, B, C)")
     a = ap.parse_args(argv)
